@@ -209,6 +209,54 @@
         }
       }
     },
+    "create_recipe": {
+      "name": "Neues Rezept anlegen",
+      "description": "Legt ein neues Rezept in der Kochmütze an – z. B. aus einer Automation oder per Sprachassistent. Entweder einen Rezept-Link angeben (dann wird alles von der Seite gelesen) oder Name, Zutaten und Zubereitung selbst. Gibt die neue Rezept-ID zurück.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Name des Rezepts. Pflicht, außer es gibt einen Rezept-Link."
+        },
+        "ingredients": {
+          "name": "Zutaten",
+          "description": "Eine Zutat pro Zeile, z. B. „200 g Mehl“ (oder mit Komma getrennt)."
+        },
+        "steps": {
+          "name": "Zubereitung",
+          "description": "Die Schritte, einer pro Zeile."
+        },
+        "servings": {
+          "name": "Portionen",
+          "description": "Für wie viele Personen."
+        },
+        "group": {
+          "name": "Gruppe",
+          "description": "Rezept-Gruppe per Name, z. B. „Fisch“."
+        },
+        "image": {
+          "name": "Bild-Link",
+          "description": "Link zu einem Foto (JPG/PNG/WebP, max. 3 MB)."
+        },
+        "url": {
+          "name": "Rezept-Link",
+          "description": "Link zu einer Rezept-Seite. Selbst angegebene Felder gewinnen gegen die Seite."
+        }
+      }
+    },
+    "get_recipes": {
+      "name": "Rezepte auslesen",
+      "description": "Liest Rezepte aus der Kochmütze (nur lesen) – z. B. für einen Sprachassistenten oder ein Tablet-Pop-up. Pro Rezept: Name, Portionen, Gruppe, Zutaten mit Mengen, Zubereitung und ein Bild-Link, der eine Stunde gilt.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Rezept-Name (oder ein Teil davon). Leer = alle Rezepte."
+        },
+        "week": {
+          "name": "Nur diese Woche",
+          "description": "An = nur die Rezepte aus „Diese Woche“."
+        }
+      }
+    },
     "cleanup": {
       "name": "Aufräumen",
       "description": "Hakt jetzt alle offenen Artikel ab, die alt genug sind. Gelöscht wird nichts.",

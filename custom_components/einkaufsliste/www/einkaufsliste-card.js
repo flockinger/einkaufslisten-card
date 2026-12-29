@@ -2,9 +2,9 @@
  * Einkaufsliste Card – die Familien-Einkaufsliste für Home Assistant
  * Wird automatisch von der Integration "einkaufsliste" geladen.
  */
-const EL_VERSION = "2.76.32-mealie.1";
+const EL_VERSION = "2.76.34-mealie.1";
 // 🆕 Was ist neu (deutsch, englisch) – NUR echte neue Funktionen; bei reinen Fehlerbehebungen bleibt es unverändert (EL_NEWS_VERSION nicht anfassen)
-const EL_NEWS_VERSION = "2.76.32"; // Version der letzten ECHTEN Neuerung – kleine Fehlerbehebungen kommen nicht hierher (stehen in den GitHub-Release-Hinweisen)
+const EL_NEWS_VERSION = "2.76.33"; // Version der letzten ECHTEN Neuerung – kleine Fehlerbehebungen kommen nicht hierher (stehen in den GitHub-Release-Hinweisen)
 // 📖 Die Anleitung (neu): nur, was jeder beim Benutzen braucht. Einstellungen (⚙️) stehen in EL_HELP weiter unten.
 // Jeder Eintrag: icon, Farbe, [Titel de, en], Untertitel [de, en], Punkte [[de…], [en…]]
 const EL_GUIDE = [
@@ -70,7 +70,7 @@ const EL_GUIDE = [
       "Artikel <b>lange drücken</b> (am PC: rechte Maustaste) = Menü: Bearbeiten, Verschieben, Menge, Kategorie, Foto, Barcode, Angebote, <b>ℹ️ Infos</b> (Nutri-Score, Allergene, Zutaten aus der Produkt-Datenbank, ohne Gewähr) und <b>🗑️ Löschen</b> (führt nach der ⚙️-PIN zu „Einkaufsliste Produkte löschen“, der Name steht schon in der Suche). Was angeboten wird, hängt vom Artikel ab.",
       "Menge direkt ändern: auf die Menge tippen, dann <span class=\"elg-k\">−</span> und <span class=\"elg-k\">＋</span>.",
       "<b>📝 Notiz</b> kommt nur aus dem Barcode (Marke, Sorte). <b>✏️ Eigene Notiz</b> schreibst du selbst („nur die große Packung“): Sie bleibt beim Produkt und kommt beim nächsten Eintragen von selbst wieder. Kleine Knöpfe mit „Bio“, „ohne Laktose“ & Co. gibt es unter dem Feld (Vorlagen pflegst du in ⚙️ → Extras).",
-      "<b>🏷️ Spitznamen:</b> „Tempos“ meint dasselbe wie „Taschentücher“. Anlegen beim Bearbeiten (Feld 🏷️ Spitznamen, mehrere mit Komma).",
+      "<b>🏷️ Spitznamen:</b> Zum Finden – wer „Tempos“ tippt, bekommt „Taschentücher“ vorgeschlagen. Was du selbst eintippst, bleibt so stehen (wird nie umgeschrieben). Anlegen beim Bearbeiten (Feld 🏷️ Spitznamen, mehrere mit Komma).",
       "<b>⭐ Favorit:</b> Beim Bearbeiten ankreuzen. Der ⭐-Knopf unter dem Eingabefeld setzt <b>alle</b> Favoriten auf die Liste; was schon offen ist, kommt nicht doppelt.",
       "<b>🏷️ Angebote</b> (wenn in ⚙️ eingeschaltet): Ein Artikel mit 🏷️ ist gerade im Angebot. Antippen zeigt Geschäft, Preis und Dauer, <b>🛒 Hier kaufen</b> legt ihn in diesem Geschäft an. Angebote suchen: Produkt tippen, unter den Vorschlägen steht „🏷️ Angebote für …“. Die Daten kommen inoffiziell von Marktguru und können jederzeit ausfallen.",
       "<b>⌨️ Am PC:</b> mit <b>↓</b> aus dem Suchfeld in die Liste, <b>↑ ↓</b> eine Zeile wählen, <b>Enter</b> öffnet, <b>Leertaste</b> hakt ab, <b>Esc</b> schließt.",
@@ -79,7 +79,7 @@ const EL_GUIDE = [
       "<b>Press and hold</b> an item (on a PC: right mouse button) = menu: Edit, Move, Quantity, Category, Photo, Barcode, Offers, <b>ℹ️ Info</b> (Nutri-Score, allergens, ingredients from the product database, without guarantee) and <b>🗑️ Delete</b> (after the ⚙️ PIN it takes you to “Delete shopping list products” with the name already in the search). What is offered depends on the item.",
       "Change the quantity directly: tap the quantity, then <span class=\"elg-k\">−</span> and <span class=\"elg-k\">＋</span>.",
       "<b>📝 Note</b> only comes from the barcode (brand, variety). <b>✏️ Own note</b> you write yourself (“only the large pack”): it stays with the product and comes back by itself next time. Small buttons with “organic”, “lactose-free” & co. are under the field (you maintain the templates in ⚙️ → Extras).",
-      "<b>🏷️ Nicknames:</b> “Tempos” means the same as “tissues”. Create them when editing (field 🏷️ Nicknames, several with commas).",
+      "<b>🏷️ Nicknames:</b> for finding things – typing “Tempos” suggests “tissues”. What you type yourself stays as it is (never rewritten). Create them when editing (field 🏷️ Nicknames, several with commas).",
       "<b>⭐ Favourite:</b> tick it when editing. The ⭐ button under the input field puts <b>all</b> favourites on the list; what is already open is not added twice.",
       "<b>🏷️ Offers</b> (if switched on in ⚙️): an item with 🏷️ is on offer right now. Tap it for store, price and duration, <b>🛒 Buy here</b> creates it at that store. To search offers: type a product, below the suggestions it says “🏷️ Offers for …”. The data comes unofficially from Marktguru and can stop working at any time.",
       "<b>⌨️ On a PC:</b> <b>↓</b> from the search field into the list, <b>↑ ↓</b> choose a row, <b>Enter</b> opens, <b>Space</b> checks off, <b>Esc</b> closes.",
@@ -414,7 +414,7 @@ const EL_HELP = {
 };
 const EL_HELP_GROUPS = [ // Kapitel der Einstellungs-Anleitung: [Schlüssel, Icon, Titel de, Titel en, [Zeilen], Farbe]
   ["list", "📋", "Meine Liste", "My list", ["stores", "categories", "persons", "products", "recipes"], "#43a047"],
-  ["extras", "🎛️", "Extras", "Extras", ["offers", "recalls", "timernotify", "spend", "prices", "cards", "notetpl", "aicook", "autoshop", "mascot"], "#f9a825"],
+  ["extras", "🎛️", "Extras", "Extras", ["offers", "recalls", "timernotify", "spend", "prices", "cards", "notetpl", "aicook", "qtymem", "autoshop", "mascot"], "#f9a825"],
   ["data", "💾", "Daten", "Data", ["transfer", "log", "statistik", "cleanup"], "#1e88e5"],
   ["health", "🩺", "Gesundheit", "Health", ["check", "errors", "stats"], "#00897b"],
   ["view", "👁️", "Ansicht", "View", ["listview", "labels", "theme"], "#1e88e5"],
@@ -451,11 +451,31 @@ const elBetaNewsSorted = () => EL_BETA_NEWS.map((n, i) => [n, i]).sort((a, b) =>
 const EL_BETA_NEWS = [];
 const SET_COLORS = { // 🎨 Icon-Kästchen in den Einstellungen (wie im Handy-Menü)
   stores: "#43a047", categories: "#fb8c00", persons: "#8e24aa", products: "#00897b", recipes: "#e53935",
-  offers: "#d81b60", recalls: "#e65100", timernotify: "#00897b", spend: "#3949ab", prices: "#2e7d32", cards: "#00acc1", notetpl: "#6d4c41", aicook: "#5e35b1", autoshop: "#7cb342", mascot: "#f9a825", labels: "#546e7a",
+  offers: "#d81b60", recalls: "#e65100", timernotify: "#00897b", spend: "#3949ab", prices: "#2e7d32", cards: "#00acc1", notetpl: "#6d4c41", aicook: "#5e35b1", qtymem: "#5c6bc0", autoshop: "#7cb342", mascot: "#f9a825", labels: "#546e7a",
   transfer: "#1e88e5", log: "#757575", cleanup: "#8d6e63", check: "#43a047", errors: "#e53935", stats: "#00897b",
   listview: "#1e88e5", app: "#3949ab", theme: "#424242", pin: "#f4511e", privacy: "#455a64", news: "#fb8c00", year: "#e91e63", credits: "#ec407a", statistik: "#5e35b1", guest: "#00897b",
 }; // 🆕 „Was ist neu“ zeigt höchstens so viele Neuerungen (Punkte)
 const EL_NEWS = [
+  ["🏷️ <b>Rezept-Gruppe geht jetzt mit an Home Assistant:</b> Der Sensor <code>sensor.einkaufsliste_rezepte</code> hat ein neues Attribut <code>gruppen</code> – zu jedem Rezept mit Gruppe steht dort die Gruppe aus der Kochmütze, z. B. „Fanta Kuchen: kuchen“. So kann eine Automation vor jedes Rezept ein passendes Emoji setzen (🍰 für Kuchen, 🐟 für Fisch …). Rezepte ohne Gruppe fehlen dort einfach. Landet nicht im Verlauf.",
+   "🏷️ <b>Recipe group is now sent to Home Assistant:</b> the sensor <code>sensor.einkaufsliste_rezepte</code> has a new attribute <code>gruppen</code> – for every recipe with a group it holds the group from the chef's hat, e.g. “Fanta Kuchen: kuchen”. So an automation can put a matching emoji in front of each recipe (🍰 for cakes, 🐟 for fish …). Recipes without a group are simply left out. Not stored in the history."],
+  ["🔢 <b>Neuer Schalter „Menge merken“ (#56):</b> Unter <b>⚙️ → Extras → 🔢 Menge merken</b>. An (wie bisher): Vorschläge und erledigte Artikel bringen die Menge vom letzten Mal mit. Aus: Alles kommt mit <b>1</b> auf die Liste, außer du tippst selbst eine Menge ein – kein „2x“ mehr aus Versehen. Gilt für alle Geräte, Rezepte bringen ihre Mengen weiter mit.",
+   "🔢 <b>New switch “Remember quantity” (#56):</b> under <b>⚙️ → Extras → 🔢 Remember quantity</b>. On (as before): suggestions and ticked items bring back the quantity from last time. Off: everything goes on the list with <b>1</b>, unless you type a quantity yourself – no more accidental “2x”. Applies to all devices; recipes still bring their quantities."],
+  ["🔀 <b>Umbenennen auf ein bekanntes Produkt klappt jetzt (#55):</b> Du schreibst erst „Milch?“ auf die Liste, schaust im Kühlschrank nach und löschst dann das „?“ – bisher kam „gibt es schon – bitte Zusammenführen benutzen“. Jetzt wechselt der Eintrag einfach zur bekannten „Milch“ (mit Kategorie, Geschäft, Foto usw.), und das Wegwerf-Produkt „Milch?“ verschwindet aus dem Katalog. Steht „Milch?“ noch in einem Rezept oder bei den Favoriten, bleibt es beim Hinweis aufs Zusammenführen.",
+   "🔀 <b>Renaming to a known product now works (#55):</b> you first put “Milk?” on the list, check the fridge and then delete the “?” – until now you got “already exists – please use Merge”. Now the entry simply switches to the known “Milk” (with category, store, photo etc.), and the throwaway product “Milk?” disappears from the catalogue. If “Milk?” is still in a recipe or in the favourites, you still get the hint to merge."],
+  ["🏷️ <b>Spitznamen sind nur noch zum Finden da:</b> Steht „Gurken“ als Spitzname bei Cornichons, findest du Cornichons weiter, wenn du „Gurken“ tippst. Trägst du aber selbst „Gurken“ ein – im Rezept oder auf der Liste –, bleibt es „Gurken“ und springt beim Speichern nicht mehr auf Cornichons zurück. Gelernte Tippfehler („Mlich“ → Milch) werden weiter korrigiert.",
+   "🏷️ <b>Nicknames are now only for finding things:</b> if “Gurken” is a nickname of gherkins, typing “Gurken” still finds the gherkins. But if you enter “Gurken” yourself – in a recipe or on the list – it stays “Gurken” and no longer jumps back to the gherkins when saving. Learned typos (“Mlik” → milk) are still corrected."],
+  ["⌨️ <b>Barcode von Hand eintippen – wie im Katalog:</b> Im <b>Bearbeiten</b> eines Artikels öffnet „Barcode zuordnen“ den Scanner, darunter steht <b>⌨️ Von Hand eingeben</b> (geht Scannen nicht, z. B. am PC, kommt gleich das Eintipp-Feld). Die schon gespeicherten Barcodes stehen jetzt direkt im Formular, mit 🗑️ zum Löschen. Oben beim ▥ steht im Scanner <b>⌨️ Eintippen · 📦 Mehrere</b> – antippen und wählen: von Hand eingeben oder mehrere scannen. Auch beim ▥ für ein neues Produkt geht Eintippen.",
+   "⌨️ <b>Type a barcode by hand – like in the catalogue:</b> in the <b>edit</b> form of an item, “Assign barcode” opens the scanner with <b>⌨️ Enter by hand</b> below it (if scanning isn't possible, e.g. on a PC, the input field opens straight away). Barcodes already saved now show right in the form, with 🗑️ to delete. The ▥ at the top shows <b>⌨️ Type · 📦 Several</b> in the scanner – tap it and choose: enter by hand or scan several. Typing also works with the ▥ for a new product."],
+  ["🍳 <b>Neue Aktion: Rezept anlegen (#59):</b> Mit <code>einkaufsliste.create_recipe</code> legt eine Automation oder ein Sprachassistent ein <b>neues Rezept</b> in der Kochmütze an – mit Name, Zutaten (eine pro Zeile, z. B. „200 g Mehl“), Zubereitung, Portionen, Gruppe und Bild-Link. Noch einfacher: nur einen <b>Rezept-Link</b> mitgeben, dann wird alles von der Seite gelesen, samt Foto. Die Aktion gibt die neue Rezept-ID zurück. Beispiel steht in der Anleitung unter „Für Automationen“.",
+   "🍳 <b>New action: create a recipe (#59):</b> with <code>einkaufsliste.create_recipe</code> an automation or a voice assistant creates a <b>new recipe</b> in the chef's hat – with name, ingredients (one per line, e.g. “200 g flour”), steps, servings, group and image link. Even easier: just pass a <b>recipe link</b> and everything is read from the page, photo included. The action returns the new recipe ID. There's an example in the README under “For automations”."],
+  ["🖼️ <b>Rezeptname mit farbigem Rahmen:</b> Artikel aus einem Rezept zeigen unten den Rezeptnamen (🍽️). Der hat jetzt einen <b>Rahmen in derselben Farbe wie der Streifen rechts</b> am Artikel – so siehst du auf einen Blick, welche Zutaten zu welchem Rezept gehören.",
+   "🖼️ <b>Recipe name with a coloured frame:</b> items from a recipe show the recipe name (🍽️) below. It now has a <b>frame in the same colour as the stripe on the right</b> of the item – so you see at a glance which ingredients belong to which recipe."],
+  ["📖 <b>Neue Aktion: Rezepte auslesen (#60):</b> Mit <code>einkaufsliste.get_recipes</code> holt sich eine Automation oder ein Sprachassistent die Rezepte aus der Kochmütze – mit Portionen, Gruppe, <b>Zutaten samt Mengen</b>, Zubereitung (als Text und Schritt für Schritt) und einem <b>Link aufs Rezept-Foto</b> (gilt eine Stunde, z. B. für ein Tablet-Pop-up). Alle Rezepte, nur eins per Name oder nur „📅 Diese Woche“. Es wird nichts geändert. Das Gegenstück zu <code>create_recipe</code>.",
+   "📖 <b>New action: read recipes (#60):</b> with <code>einkaufsliste.get_recipes</code> an automation or a voice assistant gets the recipes from the chef's hat – with servings, group, <b>ingredients with amounts</b>, steps (as text and step by step) and a <b>link to the recipe photo</b> (valid for one hour, e.g. for a tablet pop-up). All recipes, one by name or only “📅 This week”. Nothing is changed. The counterpart of <code>create_recipe</code>."],
+  ["🏬 <b>Zwei Geschäfte am selben Ort:</b> Stehen z. B. Aldi und dm im selben Gebäude und beide sind in Reichweite, fragt die Karte oben <b>„📍 In welchem Geschäft bist du?“</b> – einmal antippen, schon springt die Liste auf diesen Laden (und der Laden-Modus geht an, falls eingestellt). Deine Wahl gilt, bis du den Ort verlässt. Tippst du nichts, bleibt die Karte beim Laden, den sie schon hat, und <b>springt bei wackligem GPS nicht mehr hin und her</b>. Bei nur einem Laden ändert sich nichts.",
+   "🏬 <b>Two stores at the same place:</b> if e.g. Aldi and dm are in the same building and both are in range, the card asks at the top <b>“📍 Which store are you in?”</b> – tap once and the list jumps to that store (and shop mode turns on, if set). Your choice stays until you leave the place. If you don't tap anything, the card stays with the store it already has and <b>no longer jumps back and forth with shaky GPS</b>. With just one store nothing changes."],
+  ["🧠 <b>Die Karte merkt sich deine Wahl pro Ort:</b> Stehen zwei Geschäfte am selben Ort (z. B. Aldi und dm) und du tippst dort meistens „Aldi“, wählt die Karte beim nächsten Mal <b>Aldi schon vor</b> – der Knopf leuchtet und hat ein 🧠. Die Frage bleibt trotzdem stehen, falls du heute doch zu dm willst. Gemerkt wird nur auf diesem Gerät.",
+   "🧠 <b>The card remembers your choice per place:</b> if two stores are at the same place (e.g. Aldi and dm) and you usually tap “Aldi” there, the card <b>pre-selects Aldi</b> next time – the button is highlighted and shows a 🧠. The question still stays, in case you want to go to dm today. Remembered on this device only."],
   ["🔢 <b>Genauere Mengen beim Umrechnen auf Portionen:</b> Wer ein Rezept auf mehr oder weniger Portionen umrechnet, bekommt jetzt feiner gerundete Mengen – ab 100 auf 5er, erst ab 1000 auf 10er. Aus 250 g für 4 Personen werden bei 2 Portionen jetzt 125 g statt 130 g. Stück-Sachen (Eier, Dosen …) bleiben ganze Zahlen. Danke an mazel1896 für den Hinweis!",
    "🔢 <b>More precise amounts when scaling servings:</b> when you scale a recipe up or down, amounts are now rounded more finely – from 100 to steps of 5, only from 1000 to steps of 10. 250 g for 4 people now becomes 125 g for 2 servings instead of 130 g. Countable things (eggs, cans …) stay whole numbers. Thanks to mazel1896 for the hint!"],
   ["💶 <b>Neues Extra: Preis-Verlauf (#51):</b> Unter ⚙️ → Extras → Preis-Verlauf einschalten (Standard aus – dann sieht man nichts davon). An: Beim Abhaken erscheint unten kurz ein kleines Preisfeld (✕ oder einfach weitermachen = überspringen). Am Artikel steht dann der zuletzt bezahlte Preis 💶, ein Tipp darauf zeigt den Verlauf mit Datum pro Geschäft – mit ▲▼ zum letzten Mal, Preise nachtragen oder löschen. Der Preis hängt am Produkt und Geschäft, nicht am Listeneintrag. Ohne Netz wird er gemerkt und nachgeschickt. Danke an If-i-should (Joachim)!",
@@ -3248,6 +3268,10 @@ ha-card.labels .tool { padding:4px 6px; }
 .tab.active.soon .tclock { color:#fff; background:#ef6c00; border-radius:50%; box-shadow:0 0 0 1.5px #ef6c00; }
 .tab.here { border-width:3px; box-shadow:0 0 0 2px var(--c); } /* 📍 gerade ist jemand dort */
 .tab.active.here { box-shadow:0 0 0 2px var(--card-background-color, #fff), 0 0 0 4.5px var(--c); } /* 📍 auch beim ausgewählten (eingefärbten) Reiter sichtbar: Ring mit Abstand */
+.nearask { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:0 2px 8px; padding:8px 12px; border-radius:12px; font-size:.92em; border-left:4px solid var(--primary-color,#03a9f4); background:color-mix(in srgb, var(--primary-color,#03a9f4) 12%, transparent); } /* 🏬🏬 In welchem Geschäft bist du? */
+.nearask .nqt { flex:1 1 100%; }
+.nearask .nqb { --c: var(--primary-color,#03a9f4); border:2px solid var(--c); background:transparent; color:var(--primary-text-color); border-radius:999px; padding:6px 14px; font:inherit; font-weight:600; cursor:pointer; min-height:36px; }
+.nearask .nqb.on, .nearask .nqb:hover { background:var(--c); color:var(--tc,#fff); }
 .herebar { --c: var(--primary-color,#03a9f4); margin:0 2px 8px; padding:6px 12px; border-radius:12px; font-size:.9em; border-left:4px solid var(--c); background:color-mix(in srgb, var(--c) 12%, transparent); } /* 📍 Gerade dort: Namen */
 .tab.closed.active { filter:grayscale(.8); opacity:.8; }
 .tab .tclock { --mdc-icon-size:17px; color:var(--c); flex:0 0 auto; display:inline-flex; }
@@ -3397,6 +3421,9 @@ input:focus, select:focus, textarea:focus { border-color:var(--primary-color,#03
 .meta .chip.notinchip { box-shadow:inset 0 0 0 1px #e53935; } /* 🚫 „Egal wo“ mit „Nicht bei …“: roter Rand (ohne die Größe zu ändern) */
 .item { border-left:4px solid var(--cc, transparent); padding-left:0; }
 .item[style*="--rc"] { box-shadow: inset -4px 0 0 var(--rc); }
+/* 🖼️ Rezeptname unter dem Artikel: Rahmen in derselben Farbe wie der Rezept-Streifen rechts (inset = Größe bleibt gleich) */
+.meta .rchip { border-radius:8px; padding:0 6px; box-shadow:inset 0 0 0 1.5px var(--rc, #888); }
+.item.done .meta .rchip { box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--rc, #888) 60%, transparent); }
 .item .txt { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 .item .qty { border:0; font:inherit; font-size:.85em; cursor:pointer; color:inherit; }
 /* 🔵 Menge blau – passt zum ①-Icon, sieht man beim Einkaufen sofort */
@@ -4027,7 +4054,7 @@ ha-card.labels .rsub button.btn, ha-card.labels .rsec-h button.btn, ha-card.labe
   background:color-mix(in srgb, var(--primary-color,#03a9f4) 14%, transparent); }
 .zchip .zx { border:0; background:none; color:inherit; cursor:pointer; font:inherit; padding:2px 6px; opacity:.7; }
 .zadd { flex:1 1 140px; min-width:0; }
-:host([privacy]) [data-act="scan"], :host([privacy]) [data-act="new-barcode"], :host([privacy]) [data-act="barcode-assign"], :host([privacy]) [data-act="new-photo"],
+:host([privacy]) [data-act="scan"], :host([privacy]) [data-act="new-photo"],
 :host([privacy]) [data-act="photo-take"], :host([privacy]) [data-act="ocr-list"], :host([privacy]) [data-act="rphotos-read"], :host([privacy]) [data-act="prod-add-bc"],
 :host([privacy]) [data-act="sphoto-take"], :host([privacy]) [data-act="rphotos-read"] { opacity:.35; filter:grayscale(1); }
 .privrow { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:8px 0 12px; }
@@ -4928,8 +4955,10 @@ function applyQueued(data, list, hass) {
         const same = data.items.find((i) => i.id !== m._tmp && !i.recipe_id && low(i.name) === low(m.name) && low(i.note) === low(m.note)
           && low(i.for_whom) === low(m.for_whom) && (i.store_id || null) === (m.store_id || null));
         if (same) {
+          const back = same.checked;
           if (same.checked) { same.checked = false; same.added_at = now; same.added_by = me; }
           if (m.quantity) same.quantity = m.quantity;
+          else if (back && data.settings?.qty_memory === false) same.quantity = "1x"; // 🔢 Menge merken aus (#56): wieder mit 1
           same._queued = true;
         } else if (!data.items.some((i) => i.id === m._tmp)) {
           data.items.push({ id: m._tmp, name: String(m.name || "").replace(/^./, (c) => c.toUpperCase()), quantity: m.quantity || null, note: m.note || null, own_note: m.own_note || null, for_whom: m.for_whom || null,
@@ -5152,12 +5181,14 @@ class EinkaufslisteCard extends HTMLElement {
     return Object.values(this._hass?.states || {}).find((st) => st.entity_id.startsWith("person.") && st.attributes.user_id === uid) || null;
   }
 
-  _nearStore() {
-    if (!this._hass || !this._data) return null;
+  // 📍 ALLE Geschäfte in Reichweite, das nächste zuerst (z. B. Aldi und dm im selben Gebäude)
+  _nearStores() {
+    if (!this._hass || !this._data) return [];
     const person = this._myPerson();
-    if (!person) return null;
+    if (!person) return [];
     const { latitude: lat, longitude: lon } = person.attributes;
-    let best = null;
+    const found = new Map(); // Geschäft → kleinster Abstand
+    const take = (id, dist) => { if (!found.has(id) || dist < found.get(id)) found.set(id, dist); };
     for (const store of this._data.stores) {
       for (const zid of storeZones(store)) { // 📍 ein Geschäft kann mehrere Zonen haben (z. B. mehrere Filialen)
         const zone = this._hass.states[zid];
@@ -5169,22 +5200,33 @@ class EinkaufslisteCard extends HTMLElement {
           dist = distance(lat, lon, zone.attributes.latitude, zone.attributes.longitude);
           if (dist > (zone.attributes.radius || 100) + 200) dist = null; // noch zu weit weg
         }
-        if (dist !== null && (!best || dist < best.dist)) best = { id: store.id, dist };
+        if (dist !== null) take(store.id, dist);
       }
       if (lat != null && lon != null) { // 📍 ohne Zone: nah genug an der Adresse (Umkreis gilt für alle Geschäfte)
         const rad = this._data.settings?.geo_radius || 50;
         for (const pt of storePoints(this._data, store)) {
           const dist = distance(lat, lon, pt.lat, pt.lon);
-          if (dist <= rad && (!best || dist < best.dist)) best = { id: store.id, dist };
+          if (dist <= rad) take(store.id, dist);
         }
       }
     }
-    return best?.id || null;
+    return [...found.entries()].sort((a, b) => a[1] - b[1]).map((x) => x[0]); // gleich weit weg: Reihenfolge der Geschäfte
+  }
+
+  _nearStore() {
+    return this._nearStores()[0] || null;
   }
 
   _autoStore() {
-    if (!this._config?.auto_store || this._fixedStore || !this._data) return;
-    let near = this._nearStore();
+    if (!this._config?.auto_store || this._fixedStore || !this._data) { this._nearChoices = []; return; }
+    const list = this._nearStores();
+    // 🏬🏬 Zwei (oder mehr) Geschäfte am selben Ort: oben fragen „In welchem Geschäft bist du?“.
+    // Die Wahl gilt, bis du den Ort verlässt. Ohne Antwort bleibt die Karte beim Geschäft, das sie schon hat –
+    // so springt sie bei wackligem GPS nicht mehr zwischen Aldi und dm hin und her.
+    if (this._nearPick && !list.includes(this._nearPick)) this._nearPick = null;
+    this._nearChoices = list.length > 1 ? list : [];
+    const fav = this._nearChoices.length ? this._nearFav(this._nearChoices) : null; // 🧠 hier sonst meistens gewählt
+    let near = this._nearPick || (this._lastNear && list.includes(this._lastNear) ? this._lastNear : fav || list[0] || null);
     // 📡 Das Handy meldet den Standort nach dem Entsperren oft kurz „weg“ und gleich wieder „im Laden“.
     // Ohne Pause sprang die Liste dabei zurück nach oben (Reiter „Alle“, dann wieder der Laden) –
     // jetzt zählt „Laden verlassen“ erst, wenn der Standort 2 Minuten lang weg war.
@@ -5205,12 +5247,17 @@ class EinkaufslisteCard extends HTMLElement {
       this._nearLostAt = 0;
       clearTimeout(this._nearTimer);
     }
+    if (!near) this._nearPick = null;
+    this._renderNearAsk();
     if (near === this._lastNear) return;
     const prev = this._lastNear;
     this._lastNear = near;
+    this._renderNearAsk(); // Knopf des gewählten Geschäfts leuchtet gleich mit
     if (near) {
       this._tab = near;
-      this._toast(`📍 Du bist bei ${this._store(near)?.name} – hier ist deine Liste dafür`);
+      this._toast(this._nearChoices.length > 1 && !this._nearPick
+        ? (fav === near ? `📍 Hier sind ${this._nearChoices.length} Geschäfte – vorgewählt: ${this._store(near)?.name} (wie meistens)` : `📍 Hier sind ${this._nearChoices.length} Geschäfte – oben kannst du wählen, wo du bist`)
+        : `📍 Du bist bei ${this._store(near)?.name} – hier ist deine Liste dafür`);
       if (this._data?.settings?.auto_shop && !this._shopMode) { // 🛒 Opt-in: im Laden geht der Laden-Modus von selbst an
         this._shopMode = true;
         this._shopSince = Date.now();
@@ -5693,6 +5740,7 @@ class EinkaufslisteCard extends HTMLElement {
         <div class="pricebar" id="priceBar" hidden></div>
         <div id="listView">
           <div class="tabs" id="tabs"></div>
+          <div class="nearask" id="nearAsk" role="group" hidden></div>
           <div class="herebar" id="hereBar" role="status" hidden></div>
           <form class="add" id="addForm" autocomplete="off">
             <input id="inName" placeholder="Was brauchen wir/du? z. B. Milch" enterkeyhint="done">
@@ -5719,7 +5767,7 @@ class EinkaufslisteCard extends HTMLElement {
               </div>
               <input id="inNote" placeholder="📝 Notiz (kommt aus dem Barcode)" readonly hidden title="Kommt aus dem Barcode bzw. der Datenbank. Eigene Texte bitte ins ✏️-Feld.">
               <input id="inOwn" placeholder="✏️ Eigene Notiz, z. B. große Packung" title="Bleibt beim Produkt" maxlength="120" hidden>
-              <input id="inAlias" placeholder="🏷️ Spitznamen, z. B. Paradeiser, Tomaten (mit Komma)" title="Wer so etwas eintippt, landet bei dieser Zutat – gilt überall (Liste, Suche, alle Rezepte)" maxlength="200" hidden>
+              <input id="inAlias" placeholder="🏷️ Spitznamen, z. B. Paradeiser, Tomaten (mit Komma)" title="Wer so etwas eintippt, bekommt diese Zutat vorgeschlagen – gilt überall (Liste, Suche, alle Rezepte); umgeschrieben wird nichts" maxlength="200" hidden>
               <div class="chips tplchips" id="inTpl"></div>
               <div class="chips" id="noteChips" hidden></div>
               <div id="forBox" class="chipbox" hidden><div class="chips" id="forChips"></div></div>
@@ -6449,6 +6497,56 @@ class EinkaufslisteCard extends HTMLElement {
     }
     return [...ids].map((id) => states[id]?.attributes?.friendly_name || id.replace(/^person\./, "")).sort((a, b) => a.localeCompare(b));
   }
+  // 🏬🏬 „In welchem Geschäft bist du?“ – nur wenn mehrere Geschäfte in Reichweite sind und noch nichts gewählt ist
+  _renderNearAsk() {
+    const bar = this.$("nearAsk");
+    if (!bar) return;
+    const ids = (this._nearChoices || []).filter((id) => this._store(id));
+    bar.hidden = this._fixedStore || this._nearPick || ids.length < 2;
+    if (bar.hidden) { bar.innerHTML = ""; return; }
+    const en = EL_LANG !== "de";
+    const fav = this._nearFav(ids);
+    bar.innerHTML = `<span class="nqt">📍 <b>${en ? "Which store are you in?" : "In welchem Geschäft bist du?"}</b></span>`
+      + ids.map((id) => { const s = this._store(id); return `<button class="nqb ${this._lastNear === id ? "on" : ""}" style="--c:${esc(s.color || "var(--primary-color)")};--tc:${elTextOn(s.color || "#03a9f4")}" data-act="near-pick" data-id="${esc(id)}">${esc(s.name)}${fav === id ? ` <span class="nqf" title="${en ? "your usual choice here" : "hier meistens gewählt"}">🧠</span>` : ""}</button>`; }).join("");
+  }
+  // 🧠 Wahl pro Ort merken (nur auf diesem Gerät): „Ort“ = welche Geschäfte gerade zusammen in Reichweite sind.
+  // Gemerkt wird, wie oft du dort welches Geschäft gewählt hast – das häufigste (bei Gleichstand das zuletzt gewählte) wird vorgewählt.
+  _nearKey(ids) { return [...ids].sort().join("|"); }
+  _nearMem() {
+    try { const m = JSON.parse(localStorage.getItem("einkaufsliste_nearpick") || "{}"); return m && typeof m === "object" ? m : {}; } catch (_) { return {}; }
+  }
+  _nearFav(ids) {
+    const e = this._nearMem()[this._nearKey(ids)];
+    if (!e?.n) return null;
+    let best = null;
+    for (const id of ids) {
+      const n = Number(e.n[id]) || 0;
+      if (n && (!best || n > best.n || (n === best.n && e.last === id))) best = { id, n };
+    }
+    return best?.id || null;
+  }
+  _rememberNear(ids, id) {
+    if (!ids || ids.length < 2 || !ids.includes(id)) return;
+    const m = this._nearMem(); const k = this._nearKey(ids);
+    const e = m[k] && m[k].n ? m[k] : { n: {} };
+    e.n[id] = (Number(e.n[id]) || 0) + 1; e.last = id; e.t = Date.now();
+    m[k] = e;
+    const keys = Object.keys(m); // höchstens 30 Orte merken, die ältesten fliegen raus
+    if (keys.length > 30) keys.sort((a, b) => (m[a].t || 0) - (m[b].t || 0)).slice(0, keys.length - 30).forEach((x) => delete m[x]);
+    try { localStorage.setItem("einkaufsliste_nearpick", JSON.stringify(m)); } catch (_) { /* egal */ }
+  }
+  _pickNear(id) {
+    if (!this._store(id)) return;
+    this._rememberNear(this._nearChoices, id);
+    this._nearPick = id;
+    this._lastNear = id;
+    this._tab = id;
+    this._storeManual = false;
+    this._nearLostAt = 0;
+    this._toast(EL_LANG !== "de" ? `📍 ${this._store(id).name} – here is your list` : `📍 Du bist bei ${this._store(id).name} – hier ist deine Liste dafür`);
+    this._renderNearAsk();
+    this._renderAll();
+  }
   // 📍 Zeile „Gerade dort: …“ über der Liste – nur beim ausgewählten Geschäft
   _renderHereBar() {
     const bar = this.$("hereBar");
@@ -6693,7 +6791,7 @@ class EinkaufslisteCard extends HTMLElement {
       }
       if (c.alias) bits.unshift("🏷️ " + esc(c.alias));
       if (c.fuzzy) return `<button type="button" class="sug fuzzy" data-act="${act}" data-n="${n}"><span>Meintest du <b>${esc(c.name)}</b>?</span></button>`;
-      const qchip = i && i.quantity ? `<span class="sqty">${esc(i.quantity)}</span> ` : ""; // 🔢 Menge steht vor dem Namen
+      const qchip = i && i.quantity && (recipe || this._qtyMemory()) ? `<span class="sqty">${esc(i.quantity)}</span> ` : ""; // 🔢 Menge steht vor dem Namen
       return `<button type="button" class="sug" data-act="${act}" data-n="${n}"><span>${qchip}${mark(c.name)}</span>${
         bits.length ? `<span class="on">· ${bits.join(" · ")}</span>` : ""}</button>`;
     }).join("");
@@ -6717,6 +6815,9 @@ class EinkaufslisteCard extends HTMLElement {
     box.hidden = false;
   }
 
+  // 🔢 Menge merken (#56): an (Standard) = Vorschläge bringen die Menge vom letzten Mal mit · aus = immer 1
+  _qtyMemory() { return this._data?.settings?.qty_memory !== false; }
+
   _applySuggest(c) {
     const set = (id, v) => { this.$(id).value = v || ""; };
     set("inName", c.name);
@@ -6725,7 +6826,7 @@ class EinkaufslisteCard extends HTMLElement {
       this._onNameInput();
       return;
     }
-    set("inQty", i.quantity);
+    set("inQty", this._qtyMemory() || this._formMode === "recipe" ? i.quantity : ""); // 🔢 Menge merken aus (#56): Feld bleibt leer = 1
     this._qtyOff = false;
     // ✏️ Eigene Notiz genau dieser Variante (Name + Notiz) – nie die einer anderen Variante desselben Namens („AA“ bei „9V Block“)
     let own = i.own_note || this._ownNote(c.name, i.note) || "";
@@ -6832,7 +6933,7 @@ class EinkaufslisteCard extends HTMLElement {
       meta.push(`<span title="${esc(tip)}">✓ ${item.checked_by ? esc(this._who(item.checked_by)) : "automatisch"}</span>`);
     }
     const rgrp = recipe && this._rgroup(recipe.group);
-    if (recipe && v.recipe) meta.push(rgrp?.color ? `<span class="chip" style="--c:${esc(rgrp.color)}">🍽️ ${esc(recipe.name)}</span>` : `<span>🍽️ ${esc(recipe.name)}</span>`);
+    if (recipe && v.recipe) meta.push(rgrp?.color ? `<span class="chip rchip" style="--c:${esc(rgrp.color)}">🍽️ ${esc(recipe.name)}</span>` : `<span class="rchip">🍽️ ${esc(recipe.name)}</span>`); // 🖼️ Rahmen in der Rezept-Farbe (wie der Streifen rechts)
     if (c.show_dates && v.cleanup && !this._shopMode && !gone) { // 🛒 im Laden-Modus nur das Wichtigste (❌ hat sein eigenes Datum)
       if (item.checked) {
         // (wer abgehakt hat, steht schon oben)
@@ -7120,6 +7221,18 @@ class EinkaufslisteCard extends HTMLElement {
     return this._capAliases((this._data?.aliases || []).filter((a) => `${a.name.toLowerCase()}|${(a.note || "").toLowerCase()}` === k).map((a) => a.alias));
   }
 
+  // ▥ Barcodes des Artikels im Bearbeiten – wie im Katalog mit 🗑️ zum Löschen
+  _edBcHtml(item, extra = []) {
+    const codes = [...new Set([...this._barcodesOf(this._pk(item.name, item.note)), ...extra])];
+    return codes.map((code) => `<span class="bcchip">▥ ${esc(code)}<button type="button" class="iconbtn" data-act="ed-bc-remove" data-code="${esc(code)}" title="Diesen Barcode löschen"><ha-icon icon="mdi:delete-outline"></ha-icon></button></span>`).join("");
+  }
+
+  // ▥ Nach dem Zuordnen gleich im offenen Formular zeigen (die Daten kommen erst kurz danach vom Server)
+  _edBcChips(item, code) {
+    const box = this.shadowRoot?.getElementById("edBc");
+    if (box && box.closest(".editrow")?.dataset.id === item.id) box.innerHTML = this._edBcHtml(item, code ? [code] : []);
+  }
+
   _editHtml(item) {
     const d = this._data;
     return `
@@ -7129,14 +7242,15 @@ class EinkaufslisteCard extends HTMLElement {
         <select id="edFor" title="Für wen?">${this._personOptions(item.for_whom)}</select>
         ${item.note ? `${this._noteIsOwn(item.name, item.note) ? `<input class="full" id="edNote" value="${esc(item.note)}" placeholder="✏️ Eigene Notiz, z. B. große Packung">` : `<input type="hidden" id="edNote" value="${esc(item.note)}">`}` : `<input type="hidden" id="edNote" value="">`}
         ${(item.note && this._noteIsOwn(item.name, item.note) ? `<input type="hidden" id="edOwn" value="${esc(item.own_note || "")}">` : `<input class="full" id="edOwn" value="${esc(item.own_note || "")}" maxlength="120" placeholder="✏️ Eigene Notiz, z. B. große Packung" title="Bleibt beim Produkt">${this._tplChipsHtml(item.own_note || "")}`)}
-        <input class="full" id="edAliases" value="${esc(this._itemAliases(item).join(", "))}" data-orig="${esc(this._itemAliases(item).join(", "))}" placeholder="🏷️ Spitznamen, z. B. Tempos, Tempo (mit Komma)" title="Wer so etwas eintippt, landet bei diesem Produkt">
+        <input class="full" id="edAliases" value="${esc(this._itemAliases(item).join(", "))}" data-orig="${esc(this._itemAliases(item).join(", "))}" placeholder="🏷️ Spitznamen, z. B. Tempos, Tempo (mit Komma)" title="Wer so etwas eintippt, bekommt dieses Produkt vorgeschlagen">
         <select id="edStore">${this._selectOptions(d.stores, item.store_id, "🛒 Egal wo")}</select>
         <select id="edCat">${this._selectOptions(d.categories, item.category_id, "📦 Ohne Kategorie")}</select>
         ${this._notInHtml(item)}
+        <div class="full bclist" id="edBc">${this._edBcHtml(item)}</div>
         <label class="full favrow" title="Mit dem ⭐-Knopf unter dem Eingabefeld kommen alle Favoriten auf einmal auf die Liste"><input type="checkbox" class="swchk" id="edFav" ${this._isFav(this._pk(item.name, item.note)) ? "checked" : ""} data-orig="${this._isFav(this._pk(item.name, item.note)) ? 1 : 0}"> ⭐ Favorit</label>
         <div class="full photorow">
           <button type="button" class="btn" data-act="photo-take" data-name="${esc(this._pk(item.name, item.note))}" ${this._photoCount(this._pk(item.name, item.note)) >= 6 ? "disabled" : ""}><ha-icon icon="mdi:camera-plus-outline"></ha-icon>${this._photoCount(this._pk(item.name, item.note)) >= 6 ? "Fotos voll (6/6)" : this._hasPhoto(this._pk(item.name, item.note)) ? "Foto dazu" : "Foto"}</button>
-          ${this._canScan() ? `<button type="button" class="btn" data-act="barcode-assign" data-id="${item.id}"><ha-icon icon="mdi:barcode-scan"></ha-icon>Barcode zuordnen</button>` : ""}
+          <button type="button" class="btn" data-act="barcode-assign" data-id="${item.id}"><ha-icon icon="mdi:barcode-scan"></ha-icon>${this._barcodesOf(this._pk(item.name, item.note)).length ? "Barcode dazu" : "Barcode zuordnen"}</button>
           ${this._hasPhoto(this._pk(item.name, item.note)) ? `<button type="button" class="btn" data-act="photo-view" data-name="${esc(this._pk(item.name, item.note))}"><ha-icon icon="mdi:image-outline"></ha-icon>Ansehen</button>` : ""}
         </div>
         <div class="btns">
@@ -8382,6 +8496,11 @@ ${(() => {
         <p>Der Schalter gilt für <b>alle</b> Geräte. Ist er an, steht oben in der Karte der 💳-Knopf (auch im Laden-Modus) – dort legst du Karten an und zeigst sie.</p>
         <p class="hint">Die Karten bleiben für die Offline-App auf dem Gerät gemerkt. Bei 🔒 Datenschutz sind Scanner und Foto aus, Eintippen geht weiter. Ausschalten versteckt nur den Knopf – die Karten bleiben gespeichert.</p>
 ` },
+      { key: "qtymem", icon: "mdi:numeric-1-box-multiple-outline", title: "Menge merken", info: this._qtyMemory() ? "an – für alle" : "aus – immer 1", html: () => `
+        ${this._swHtml("qtymem-toggle", this._qtyMemory(), "Menge vom letzten Mal übernehmen")}
+        <p class="hint">An (Standard): Tippst du auf einen Vorschlag oder kommt ein erledigter Artikel wieder auf die Liste, ist die Menge vom letzten Mal gleich dabei – z. B. wieder 6x Joghurt.</p>
+        <p class="hint">Aus: Alles kommt mit <b>1</b> auf die Liste, außer du tippst selbst eine Menge ein. Praktisch, wenn sonst aus Versehen 2 oder mehr draufstehen.</p>
+        <p>Der Schalter gilt für <b>alle</b> Geräte. Rezepte bringen ihre Mengen weiter mit.</p>` },
       { key: "autoshop", icon: "mdi:map-marker-radius-outline", title: "Laden-Modus automatisch", info: this._data.settings?.auto_shop ? "an – für alle" : "aus", html: () => `
         ${this._swHtml("autoshop-toggle", !!this._data.settings?.auto_shop, "Automatisch an und aus")}
         <p class="hint">Kommst du in die 📍 Zone eines Geschäfts, geht der Laden-Modus von selbst an – und wieder aus, sobald du den Laden verlässt. Was du selbst ein- oder ausschaltest, lässt die Automatik in Ruhe.</p>
@@ -8521,7 +8640,7 @@ ${(() => {
   _settingsListHtml(sections) {
     const groups = [
       ["📋 Meine Liste", ["stores", "categories", "persons", "products", "recipes"]],
-      ["🎛️ Extras", ["offers", "recalls", "timernotify", "spend", "prices", "cards", "notetpl", "aicook", "autoshop", "mascot"]],
+      ["🎛️ Extras", ["offers", "recalls", "timernotify", "spend", "prices", "cards", "notetpl", "aicook", "qtymem", "autoshop", "mascot"]],
       ["💾 Daten", ["transfer", "log", "statistik", "cleanup"]],
       ["🩺 Gesundheit", ["check", "errors", "stats"]],
       ["👁️ Ansicht", ["listview", "labels", "theme"]],
@@ -8532,7 +8651,7 @@ ${(() => {
       products: "katalog barcode foto löschen zusammenführen scan alt monate", recipes: "rezept gruppen kochen zutaten datei import txt csv json",
       offers: "angebote marktguru preise plz land nachbarland österreich", timernotify: "timer kochtimer handy meldung benachrichtigung notify wecker", spend: "protokoll bon kasse kosten einkauf", prices: "preis preise verlauf bezahlt inflation teurer billiger",
       notetpl: "notiz vorlagen eigene notiz bio laktose chips", aicook: "ki kochen assistent chatgpt openai gemini ollama rezept idee",
-      autoshop: "laden-modus automatisch zone", mascot: "maskottchen wagen gesicht", transfer: "import export sicherung backup mail e-mail alexa todo csv bring",
+      autoshop: "laden-modus automatisch zone", qtymem: "menge merken anzahl stück 1x zuletzt vorschlag", mascot: "maskottchen wagen gesicht", transfer: "import export sicherung backup mail e-mail alexa todo csv bring",
       log: "verlauf wer wann", listview: "ansicht anzeigen ausblenden einblenden menge notiz foto stern datum wer liste", cleanup: "aufräumen abhaken", check: "alles ok reparieren gesundheit ampel sensor", errors: "fehler protokoll kopieren",
       year: "jahr rückblick statistik top produkte lieblingsgeschäft monat zählen", statistik: "statistik zahlen meistgekauft geschäft person monat euro diagramm",
       guest: "gast link nachbar babysitter teilen fremde ohne konto pin ablauf", stats: "ressourcen speicher verbrauch last auslastung", app: "offline app startbildschirm", theme: "hell dunkel", labels: "beschriftungen text icons beschriften", pin: "pin schutz sperre", privacy: "datenschutz daten internet open food facts marktguru ocr kamera foto scanner sperre", news: "neu version", credits: "über danke lizenz github",
@@ -8541,7 +8660,7 @@ ${(() => {
     const byKey = Object.fromEntries(sections.map((x) => [x.key, x]));
     const st = this._data?.settings || {};
     // 🎚️ Einfache An/Aus-Sachen: Schalter gleich in der Zeile (Antippen der Zeile öffnet trotzdem die Erklärung)
-    const sw = { mascot: ["mascot-toggle", !!st.mascot], cards: ["cards-toggle", !!st.cards_on], autoshop: ["autoshop-toggle", !!st.auto_shop], spend: ["spend-toggle", !!st.spend], prices: ["prices-toggle", !!st.prices_on], year: ["year-toggle", st.year_on !== false], labels: ["labels-toggle", !!st.labels] };
+    const sw = { mascot: ["mascot-toggle", !!st.mascot], cards: ["cards-toggle", !!st.cards_on], autoshop: ["autoshop-toggle", !!st.auto_shop], spend: ["spend-toggle", !!st.spend], prices: ["prices-toggle", !!st.prices_on], qtymem: ["qtymem-toggle", st.qty_memory !== false], year: ["year-toggle", st.year_on !== false], labels: ["labels-toggle", !!st.labels] };
     const isOn = { offers: !!st.offers?.enabled, aicook: !!st.ai_on, ...Object.fromEntries(Object.entries(sw).map(([k, v]) => [k, v[1]])) };
     const out = groups.map(([title, keys]) => {
       const all = keys.map((k) => byKey[k]).filter(Boolean);
@@ -10117,7 +10236,7 @@ ${(() => {
           <input class="full" id="peName" value="${esc(p.name)}" placeholder="Name, z. B. Milch">
           ${p.note ? (p.barcodes.length ? `<input type="hidden" id="peNote" value="${esc(p.note)}">` : `<input class="full" id="peNote" value="${esc(p.note)}" placeholder="✏️ Eigene Notiz, z. B. große Packung">`) : `<input type="hidden" id="peNote" value="">`}
           ${p.note && !p.barcodes.length ? `<input type="hidden" id="peOwn" value="${esc(p.own_note || "")}">` : `<input class="full" id="peOwn" value="${esc(p.own_note || "")}" maxlength="120" placeholder="✏️ Eigene Notiz, z. B. große Packung" title="Nur für dich: Die Datenbank überschreibt sie nie">${this._tplChipsHtml(p.own_note || "")}`}
-          <input class="full" id="peAliases" value="${esc(this._capAliases(p.aliases).join(", "))}" data-orig="${esc(this._capAliases(p.aliases).join(", "))}" placeholder="🏷️ Spitznamen, z. B. Tempos, Tempo (mit Komma)" title="Wer so etwas eintippt, landet bei diesem Produkt">
+          <input class="full" id="peAliases" value="${esc(this._capAliases(p.aliases).join(", "))}" data-orig="${esc(this._capAliases(p.aliases).join(", "))}" placeholder="🏷️ Spitznamen, z. B. Tempos, Tempo (mit Komma)" title="Wer so etwas eintippt, bekommt dieses Produkt vorgeschlagen">
           <select id="peStore">${this._selectOptions(this._data.stores, p.store_id, "🛒 Kein Standard-Geschäft")}</select>
           <select id="peCat">${this._selectOptions(this._data.categories, p.category_id, "📦 Ohne Kategorie")}</select>
           <label class="favrow full" title="Mit dem ⭐-Knopf unter dem Eingabefeld kommen alle Favoriten auf einmal auf die Liste"><input type="checkbox" class="swchk" id="peFav" ${p.favorite ? "checked" : ""} data-orig="${p.favorite ? 1 : 0}"> ⭐ Favorit</label>
@@ -12293,7 +12412,7 @@ ${(() => {
     const fmt = (u) => (u === "x" ? `${num.x}x` : `${num[u] || 2} ${u}`);
     if (low) {
       const h = (this._data?.history || []).find((x) => x.name.toLowerCase() === low);
-      if (h?.qty) return `${eg} ${h.qty}`;
+      if (h?.qty && this._qtyMemory()) return `${eg} ${h.qty}`;
       const u = (h?.unit && QTY_DEFS.some((d) => d[0] === h.unit) ? h.unit : null) || this._recipeUnit(low);
       if (u) return `${eg} ${fmt(u)}`;
       const guess = [["nudel", "500 g"], ["spaghetti", "500 g"], ["haferflocken", "500 g"], ["eier", "10x"], ["milch", "2 L"], ["saft", "1 L"], ["wasser", "6x"],
@@ -14942,6 +15061,13 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
     this._appScan({ title, description, altLabel: "Abbrechen", onCode });
   }
 
+  // ▥ Wie im Katalog: Scanner auf, darunter „⌨️ Von Hand eingeben“. Geht nicht zu scannen (PC, Datenschutz an) = gleich das Eintipp-Feld
+  _scanOrType(onCode, title = "▥ Barcode", description) {
+    const typeIt = () => askBarcode(title, false).then((r) => { if (r) onCode(r); });
+    if (!this._canScan() || this._privacyOn()) { typeIt(); return; }
+    this._appScan({ title, description, altLabel: "⌨️ Von Hand eingeben", onCode, onAlt: typeIt });
+  }
+
   // ▥ antippen: im Laden = abhaken, zu Hause = eintragen
   _scanButton() {
     const near = this._formMode !== "recipe" && this._lastNear && this._store(this._lastNear);
@@ -14950,11 +15076,14 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
       const tab = this._fixedStore || (this._activeTab !== "all" && this._activeTab !== "none" ? this._activeTab : null);
       return this._scanCheckOff(tab ? this._store(tab) : null, true);
     }
-    this._appScan({
+    this._appScan({ // der Scanner der HA-App hat nur EINEN Zusatzknopf – darum dort die Auswahl
       title: "🛒 Barcode scannen",
-      altLabel: "📦 Mehrere scannen",
+      altLabel: "⌨️ Eintippen · 📦 Mehrere",
       onCode: (code) => this._handleCode(code),
-      onAlt: () => this._scanSeries(),
+      onAlt: () => askChoice("▥ Was möchtest du?", [["type", "⌨️ Von Hand eingeben"], ["series", "📦 Mehrere scannen"]]).then((v) => {
+        if (v === "series") this._scanSeries();
+        else if (v === "type") askBarcode("🛒 Barcode eintippen", false).then((r) => { if (r) this._handleCode(r); });
+      }),
     });
   }
 
@@ -15377,8 +15506,12 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
           this._renderAll();
         } else this.shadowRoot.querySelector("ha-card .head")?.scrollIntoView?.({ block: "nearest" }); // schon auf der Liste: nur den Kopf zeigen, falls er weggescrollt ist – nichts verschieben (früher sprang die lange Liste nach oben)
         break;
+      case "near-pick": // 🏬🏬 Antwort auf „In welchem Geschäft bist du?“
+        this._pickNear(el.dataset.id);
+        break;
       case "tab":
         this._tab = el.dataset.tab;
+        if ((this._nearChoices || []).includes(this._tab)) { this._rememberNear(this._nearChoices, this._tab); this._nearPick = this._tab; this._lastNear = this._tab; this._renderNearAsk(); } // Reiter antippen zählt auch als Antwort
         this._storeManual = false; // Geschäft kommt jetzt vom Reiter
         this._seenSnap = { ...(this._mySeen() || {}) };
         this._renderAll();
@@ -15837,7 +15970,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
           this._toast("▥ Barcode wieder entfernt");
           break;
         }
-        this._startAppScan(async (code) => {
+        this._scanOrType(async (code) => {
           const res = await this._lookup(code).catch(() => null);
           if (res?.found) { this._handleCode(code); return; } // kennt die Liste schon: wie beim normalen Scan
           this._pendingBarcode = (res?.code || String(code).replace(/\D/g, "")) || null;
@@ -15852,7 +15985,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
         this._menuId = null;
         if (!item) { this._renderList(); this._toast("Den Artikel gibt es nicht mehr."); break; }
         const own = { name: item.name, note: item.note || null, own_note: item.own_note || null };
-        this._startAppScan(async (code) => {
+        this._scanOrType(async (code) => {
           // ⚠️ Gehört der Barcode schon zu einem anderen Produkt? Dann erst fragen – er zieht sonst still um
           const clean = String(code).replace(/\D/g, "");
           const bare = (x) => String(x).replace(/^0+/, "");
@@ -15868,10 +16001,11 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
           if (this._hass?.connected !== false) {
             try { const r = await this._hass.callWS({ type: "einkaufsliste/barcode/lookup", code, fresh: true }); if (r?.found) db = r; } catch (_) { /* egal */ }
           }
-          this._ws({ type: "einkaufsliste/barcode/assign", item_id: item.id, code })
+          this._ws({ type: "einkaufsliste/barcode/assign", item_id: item.id, code: clean })
             .then(() => {
               this._toast(`▥ Barcode gespeichert – beim nächsten Scan erkenne ich „${item.name}“ sofort!`);
-              if (db) this._offerDbData(own, db, code);
+              this._edBcChips(item, clean);
+              if (db) this._offerDbData(own, db, clean);
             })
             .catch(() => {});
         }, `▥ Barcode für „${item.name}“`, "Packung scannen – beim nächsten Mal erkenne ich sie sofort.");
@@ -16296,7 +16430,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
       }
       case "prod-add-bc": {
         const f = this._prodSel || "";
-        this._startAppScan(async (code) => {
+        this._scanOrType(async (code) => {
           const res = await this._lookup(code).catch(() => null);
           const clean = (res?.code || String(code).replace(/\D/g, "")) || "";
           if (!clean) { this._toast("🤔 Den Barcode konnte ich nicht lesen"); return; }
@@ -16527,6 +16661,17 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
         this._ws({ type: "einkaufsliste/typo/forget", wrong: el.dataset.w })
           .then(() => { this._toast("🧠 Tippfehler vergessen"); setTimeout(() => this._renderProducts(), 300); }).catch(() => {});
         break;
+      case "ed-bc-remove": { // ▥ Barcode im Bearbeiten löschen – das Produkt bleibt
+        const code = el.dataset.code;
+        if (!await elConfirm(`Barcode ${code} löschen? Das Produkt bleibt.`)) break;
+        this._ws({ type: "einkaufsliste/barcode/remove", code })
+          .then(() => {
+            this._toast("▥ Barcode gelöscht");
+            const chip = el.closest(".bcchip");
+            chip?.remove();
+          }).catch(() => {});
+        break;
+      }
       case "bc-remove": {
         const code = el.dataset.code;
         if (!await elConfirm(`Barcode ${code} löschen? Das Produkt bleibt.`)) break;
@@ -16769,6 +16914,10 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
         break;
       case "spend":
         this._showSpend();
+        break;
+      case "qtymem-toggle": // 🔢 Menge merken (#56)
+        this._ws({ type: "einkaufsliste/qty_memory/set", on: !this._qtyMemory() })
+          .then(() => setTimeout(() => this._renderSettings(), 150)).catch(() => {});
         break;
       case "prices-toggle":
         this._ws({ type: "einkaufsliste/prices/enable", on: !this._data.settings?.prices_on })

@@ -10,12 +10,13 @@ from pytest_homeassistant_custom_component.common import (
     async_fire_time_changed,
 )
 
-from homeassistant.core import Context, HomeAssistant
+from homeassistant.core import Context, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 
-from custom_components.einkaufsliste.const import DOMAIN
+from custom_components.einkaufsliste.const import DOMAIN, SIGNAL_UPDATED
 
 TZ = "Europe/Berlin"
 
@@ -1802,7 +1803,7 @@ async def test_out_of_stock_restarts_cleanup(hass, setup, hass_ws_client, freeze
 
 
 async def test_aliases(hass, setup, hass_ws_client):
-    """🏷️ Spitznamen: „Tempos“ landet bei Taschentücher – beim Eintragen, im Rezept, nach Umbenennen und Löschen."""
+    """🏷️ Spitznamen: „Tempos“ findet Taschentücher – beim Speichern bleibt aber der getippte Name; Umbenennen/Löschen ziehen mit."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     m.add_item("Taschentücher")
@@ -1812,15 +1813,34 @@ async def test_aliases(hass, setup, hass_ws_client):
     assert res["result"]["aliases"] == ["tempo", "tempos"]  # eigener Name wird nicht Spitzname
     assert m.as_dict()["aliases"][0]["name"] == "Taschentücher"
     item = m.add_item("tempos", for_whom="Oma")
-    assert item["name"] == "Taschentücher"
+    assert item["name"] == "Tempos"  # 🏷️ nur zum Finden – nichts wird umgeschrieben
     r = m.add_recipe("Schnupfen-Set", [{"name": "2 tempo"}])
-    assert r["items"][0]["name"] == "Taschentücher" and r["items"][0]["quantity"] == "2x"
+    assert r["items"][0]["name"] == "Tempo" and r["items"][0]["quantity"] == "2x"
     # Umbenennen zieht die Spitznamen mit
     m.update_product("taschentücher", name="Papiertaschentücher")
-    assert m.add_item("Tempos", for_whom="Opa")["name"] == "Papiertaschentücher"
+    assert any(a["alias"] == "tempos" and a["name"] == "Papiertaschentücher" for a in m.as_dict()["aliases"])
     # Ganz löschen nimmt sie mit
     await m.async_delete_product("papiertaschentücher")
     assert m.aliases == {}
+
+
+async def test_alias_never_rewrites_recipe(hass: HomeAssistant, setup) -> None:
+    """🏷️ „Gurken“ ist Spitzname von Cornichons (und weiteren): im Rezept und auf der Liste bleibt „Gurken“ stehen."""
+    m = mgr(hass)
+    m.add_item("Cornichons")
+    m.add_item("Salatgurke")
+    m.set_aliases("cornichons", ["Gurken"])
+    m.set_aliases("salatgurke", ["Gurken"])
+    r = m.add_recipe("Rolladen", [{"name": "Cornichons"}, {"name": "Senf"}])
+    items = [dict(i) for i in r["items"]]
+    items[0]["name"] = "Gurken"
+    r = m.update_recipe(r["id"], items=items)
+    assert [i["name"] for i in r["items"]] == ["Gurken", "Senf"]
+    r = m.update_recipe(r["id"], items=[dict(i) for i in r["items"]])  # nochmal speichern: springt nicht zurück
+    assert r["items"][0]["name"] == "Gurken"
+    assert m.add_item("gurken")["name"] == "Gurken"
+    # 🔎 Finden klappt weiter: der Spitzname hängt an beiden Produkten
+    assert sorted(a["name"] for a in m.as_dict()["aliases"] if a["alias"] == "gurken") == ["Cornichons", "Salatgurke"]
 
 
 def test_convert_foreign_units():
@@ -5577,12 +5597,14 @@ async def test_mealie_update(hass, setup, hass_ws_client, aioclient_mock):
 
 
 async def test_mealie_import_alias_duplicates(hass, setup, hass_ws_client, aioclient_mock):
-    """🍲 Zwei Zutaten, die durch einen Spitznamen zum gleichen Artikel würden, lassen das Rezept nicht scheitern; Fehlergründe werden gemeldet."""
+    """🍲 Zwei Zutaten, die durch einen gelernten Tippfehler zum gleichen Artikel würden, lassen das Rezept nicht scheitern;
+    Spitznamen schreiben nichts um (seit Original 2.76.33); Fehlergründe werden gemeldet."""
     m = mgr(hass)
     client = await hass_ws_client(hass)
     base = "https://mealie.lan/api"
-    m.aliases["geriebener cheddar"] = {"name": "Cheddar", "note": None}  # „Geriebener Cheddar“ -> Cheddar
-    ings = [{"quantity": 200.0, "unit": {"abbreviation": "g"}, "food": {"name": n}, "note": ""} for n in ("Cheddar", "Geriebener Cheddar")]
+    m.aliases["geriebener cheddar"] = {"name": "Cheddar", "note": None}  # 🏷️ Spitzname: nur zum Finden, der Name aus Mealie bleibt
+    m.typos["chedar"] = {"right": "Cheddar", "n": 2}  # 🧠 gelernter Tippfehler: wird zu Cheddar, also doppelt
+    ings = [{"quantity": 200.0, "unit": {"abbreviation": "g"}, "food": {"name": n}, "note": ""} for n in ("Cheddar", "Geriebener Cheddar", "Chedar")]
     aioclient_mock.get(f"{base}/recipes/risotto", json=_mealie_recipe(slug="risotto", name="Risotto", id="r1", recipeIngredient=ings))
     aioclient_mock.get(f"{base}/recipes/weg", status=404)
     await client.send_json({"id": 1, "type": "einkaufsliste/mealie/import", "slugs": ["risotto", "weg"], "photos": False,
@@ -5592,7 +5614,7 @@ async def test_mealie_import_alias_duplicates(hass, setup, hass_ws_client, aiocl
     assert res["result"]["added"] == 1 and res["result"]["failed"] == 1, res
     assert res["result"]["failed_info"][0]["slug"] == "weg" and res["result"]["failed_info"][0]["reason"]
     rec = next(r for r in m.recipes if r["name"] == "Risotto")
-    assert sorted((i["name"], i["note"] or "") for i in rec["items"]) == [("Cheddar", ""), ("Cheddar", "Geriebener Cheddar")]
+    assert sorted((i["name"], i["note"] or "") for i in rec["items"]) == [("Cheddar", ""), ("Cheddar", "Chedar"), ("Geriebener Cheddar", "")]
 
 
 # ---------------------------------------------------------------- 🆕 Beta 2.76.28
@@ -6013,6 +6035,39 @@ async def test_rezepte_sensor(hass, setup, hass_ws_client) -> None:
     assert st.state == "1" and st.attributes["rezepte"] == ["Lasagne"] and st.attributes["diese_woche"] == []
 
 
+async def test_rezepte_sensor_gruppen(hass, setup, hass_ws_client) -> None:
+    """🏷️ 2.76.33-beta.1: sensor.einkaufsliste_rezepte schickt die Rezept-Gruppe mit – Attribut „gruppen“ = {Name: Gruppen-id},
+    nur Rezepte mit Gruppe; nicht im Verlauf. Gruppe ändern schreibt den Sensor neu."""
+    client = await hass_ws_client(hass)
+    nid = 0
+
+    async def ws(**msg):
+        nonlocal nid
+        nid += 1
+        await client.send_json({"id": nid, **msg})
+        res = await client.receive_json()
+        assert res["success"] is True, res
+        return res.get("result")
+
+    await hass.async_block_till_done()
+    st = hass.states.get("sensor.einkaufsliste_rezepte")
+    assert st.attributes["gruppen"] == {}
+    from custom_components.einkaufsliste.sensor import RezepteSensor
+    assert "gruppen" in RezepteSensor._unrecorded_attributes
+    r1 = await ws(type="einkaufsliste/recipe/add", name="Fanta Kuchen", group="kuchen")
+    await ws(type="einkaufsliste/recipe/add", name="Lasagne")
+    await hass.async_block_till_done()
+    st = hass.states.get("sensor.einkaufsliste_rezepte")
+    assert st.attributes["gruppen"] == {"Fanta Kuchen": "kuchen"}
+    rid = (r1.get("recipe") or r1)["id"]
+    await ws(type="einkaufsliste/recipe/update", recipe_id=rid, group="gebaeck")
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.einkaufsliste_rezepte").attributes["gruppen"] == {"Fanta Kuchen": "gebaeck"}
+    await ws(type="einkaufsliste/recipe/update", recipe_id=rid, group=None)
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.einkaufsliste_rezepte").attributes["gruppen"] == {}
+
+
 # ---------------------------------------------------------------- 🆕 Beta 2.76.30-beta.10
 async def test_kochmodus_letzter_schritt_selbst_aus(hass, setup, freezer) -> None:
     """💤 Auf dem letzten Schritt geht die Kochmodus-Anzeige nach 30 Min von selbst aus – läuft ein Timer, erst 30 Min nach dessen Ende."""
@@ -6042,3 +6097,86 @@ async def test_kochmodus_letzter_schritt_selbst_aus(hass, setup, freezer) -> Non
     assert m.cooking is not None
     await tick(minutes=15)  # 76 Min: 31 Min nach Timer-Ende
     assert m.cooking is None
+
+
+# ---------------------------------------------------------------- 🆕 Beta 2.76.33-beta.2
+async def test_umbenennen_auf_bekanntes_produkt(hass: HomeAssistant, setup, hass_ws_client) -> None:
+    """🔀 #55: „Milch?“ -> „Milch“ (gibt es schon im Katalog) wechselt einfach – kein „bitte Zusammenführen“ mehr,
+    das Wegwerf-Produkt „Milch?“ verschwindet. Steckt „Butter?“ noch in einem Rezept, bleibt der Hinweis."""
+    m = mgr(hass)
+    milch = m.add_item("Milch")
+    m.set_checked(milch["id"], True)
+    it = m.add_item("Milch?")
+    assert "milch?" in {p["key"] for p in m.products()}
+    client = await hass_ws_client(hass)
+    await client.send_json({"id": 1, "type": "einkaufsliste/item/update", "item_id": it["id"], "name": "Milch", "everywhere": True})
+    res = await client.receive_json()
+    assert res["success"], res
+    assert m.get_item(it["id"])["name"] == "Milch"
+    assert [i["id"] for i in m.items if i["name"] == "Milch"] == [it["id"]]  # die erledigte „Milch“ ist ersetzt
+    keys = {p["key"] for p in m.products()}
+    assert "milch" in keys and "milch?" not in keys
+    # noch im Rezept gebraucht: dann wie bisher „Zusammenführen“
+    butter = m.add_item("Butter")
+    m.set_checked(butter["id"], True)
+    b2 = m.add_item("Butter?")
+    m.add_recipe("Kuchen", [{"name": "Butter?"}])
+    await client.send_json({"id": 2, "type": "einkaufsliste/item/update", "item_id": b2["id"], "name": "Butter", "everywhere": True})
+    res = await client.receive_json()
+    assert not res["success"] and "Zusammenführen" in res["error"]["message"]
+    assert m.get_item(butter["id"])["checked"] is True  # abgebrochen = nichts weggeräumt
+    # eine OFFENE „Milch“ ist ein echter Doppelter: da bleibt der Hinweis
+    m.set_checked(it["id"], False)
+    m3 = m.add_item("Milch??")
+    await client.send_json({"id": 3, "type": "einkaufsliste/item/update", "item_id": m3["id"], "name": "Milch", "everywhere": True})
+    res = await client.receive_json()
+    assert not res["success"] and "gibt es schon" in res["error"]["message"]
+
+
+async def test_menge_merken_aus(hass: HomeAssistant, setup, hass_ws_client) -> None:
+    """🔢 #56: Schalter „Menge merken“ (Standard an). Aus = ein erledigter Artikel kommt ohne Mengenangabe mit 1 wieder drauf,
+    Favoriten auch; eine selbst getippte Menge gilt immer."""
+    m = mgr(hass)
+    assert m.qty_memory is True and m.as_dict()["settings"]["qty_memory"] is True
+    it = m.add_item("Joghurt", quantity="3x")
+    m.set_checked(it["id"], True)
+    assert m.add_item("Joghurt")["quantity"] == "3x"  # an: wie bisher
+    m.set_checked(it["id"], True)
+    client = await hass_ws_client(hass)
+    await client.send_json({"id": 1, "type": "einkaufsliste/qty_memory/set", "on": False})
+    assert (await client.receive_json())["success"]
+    assert m.qty_memory is False and m.as_dict()["settings"]["qty_memory"] is False
+    assert m.add_item("Joghurt")["quantity"] == "1x"
+    m.set_checked(it["id"], True)
+    assert m.add_item("Joghurt", quantity="4x")["quantity"] == "4x"
+    m.set_favorite("Joghurt", None, True)
+    m.set_checked(it["id"], True)
+    m.add_favorites()
+    assert m.get_item(it["id"])["quantity"] == "1x"
+
+
+# ---------------------------------------------------------------- 🐛 Beta 2.76.34-beta.1
+async def test_stuendliches_aufraeumen_im_event_loop(hass: HomeAssistant, setup, freezer) -> None:
+    """🐛 #62: Der stündliche Job (abgelaufene Angebote, „war nicht da“, gemeldete Angebote) läuft im Event-Loop.
+    In einem Thread bricht HA bei async_dispatcher_send ab – dann fehlt der Rest des Aufräumens und die Karten erfahren nichts."""
+    m = mgr(hass)
+    start = datetime(2026, 9, 22, 18, 0, tzinfo=tz())
+    freezer.move_to(start)
+    m.async_stop()
+    m.async_start_scheduler()
+    angebot = m.add_item("Joghurt")
+    angebot["offer"] = {"to": "2026-09-20"}
+    weg = m.add_item("Hefe")
+    weg["gone_at"] = (start - timedelta(days=m.GONE_DAYS + 1)).isoformat()
+    m.offers_ext["test"] = [{"name": "Butter", "to": "2026-09-20"}]
+    meldungen = []
+    unsub = async_dispatcher_connect(hass, SIGNAL_UPDATED, callback(lambda: meldungen.append(1)))
+    ziel = start + timedelta(hours=1, seconds=1)
+    freezer.move_to(ziel)
+    async_fire_time_changed(hass, ziel)
+    await hass.async_block_till_done()
+    unsub()
+    assert angebot["offer"].get("expired")
+    assert m.get_item(weg["id"])["checked"] is True
+    assert "test" not in m.offers_ext
+    assert len(meldungen) >= 3  # jede der drei Änderungen kommt bei den Karten an

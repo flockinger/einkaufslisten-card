@@ -209,6 +209,54 @@
         }
       }
     },
+    "create_recipe": {
+      "name": "Create recipe",
+      "description": "Creates a new recipe in the chef's hat – e.g. from an automation or a voice assistant. Either give a recipe link (everything is read from the page) or name, ingredients and steps yourself. Returns the new recipe ID.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Recipe name. Required unless a recipe link is given."
+        },
+        "ingredients": {
+          "name": "Ingredients",
+          "description": "One ingredient per line, e.g. \"200 g flour\" (or comma separated)."
+        },
+        "steps": {
+          "name": "Steps",
+          "description": "The steps, one per line."
+        },
+        "servings": {
+          "name": "Servings",
+          "description": "For how many people."
+        },
+        "group": {
+          "name": "Group",
+          "description": "Recipe group by name, e.g. \"Fish\"."
+        },
+        "image": {
+          "name": "Image link",
+          "description": "Link to a photo (JPG/PNG/WebP, max. 3 MB)."
+        },
+        "url": {
+          "name": "Recipe link",
+          "description": "Link to a recipe page. Fields you fill in win over the page."
+        }
+      }
+    },
+    "get_recipes": {
+      "name": "Get recipes",
+      "description": "Reads recipes from the chef's hat (read only) – e.g. for a voice assistant or a tablet pop-up. Per recipe: name, servings, group, ingredients with amounts, steps and a photo link that works for one hour.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Recipe name (or part of it). Empty = all recipes."
+        },
+        "week": {
+          "name": "Only this week",
+          "description": "On = only the recipes in \"This week\"."
+        }
+      }
+    },
     "cleanup": {
       "name": "Cleanup",
       "description": "Checks all open items that are old enough. Nothing is deleted.",

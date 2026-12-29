@@ -335,7 +335,7 @@ def _sig(values: dict[str, Any]) -> str:
 
 
 def _unique_items(manager: EinkaufslisteManager, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Zutaten, die nach Spitznamen & Co. gleich heißen würden, bekommen den Mealie-Namen als Notiz (sonst „Nr. 2“) – sonst lehnt das Rezept sie ab."""
+    """Zutaten, die nach der Tippfehler-Korrektur gleich heißen würden, bekommen den Mealie-Namen als Notiz (sonst „Nr. 2“) – sonst lehnt das Rezept sie ab."""
     out: list[dict[str, Any]] = []
     for item in items:
         cand = dict(item)

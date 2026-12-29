@@ -41,8 +41,8 @@ Ein Klick öffnet es direkt in deinem Home Assistant: [![In HACS öffnen](https:
 | 👨‍👩‍👧‍👦 **Für die ganze Familie** | Jeder mit HA-Benutzer macht mit, ohne Admin-Rechte. Live auf allen Handys. |
 | ♻️ **Nichts geht verloren** | Abgehaktes rutscht nach unten zu „Erledigt“. Kreis antippen = wieder drauf. |
 | 🏷️ **Für wen & wer** | *Käse (für Oma)* – und klein darunter, wer es eingetragen hat. |
-| ⚡ **Schnell eintragen** | „3 milch“ oder „500 g mehl“ – Menge und Name werden erkannt, eine Eingabe ist immer ein Produkt. Vorschläge übernehmen alles vom letzten Mal. Schon nach **1–2 Buchstaben** kommen auch Vorschläge aus einer eingebauten Liste mit ~1400 gängigen Produkten (mit Kategorie, nur deutsch). |
-| 🍽️ **Rezepte** | Zutaten per Tipp auf die Liste, für x Personen umgerechnet. Mit Koch-Modus, Fotos, Teilen und Import (auch Links und US-Maße). Auf der Liste hat jedes Rezept seine eigene Farbe (schmaler Streifen rechts); im Editor gibt es 🏷️ Spitznamen für Zutaten und 💾 Zwischenspeichern. **📅 Essensplan** (pro Person unter 👁️ Ansicht abschaltbar)**:** jedes Rezept lässt sich auf „💭 Wunsch“ oder „📅 Diese Woche“ stellen; oben stehen die geplanten, dazu „Alle Zutaten auf die Liste“ (zeigt jedes eingeplante Rezept nacheinander mit Personenzahl und Zutaten zum Abwählen). |
+| ⚡ **Schnell eintragen** | „3 milch“ oder „500 g mehl“ – Menge und Name werden erkannt, eine Eingabe ist immer ein Produkt. Vorschläge übernehmen alles vom letzten Mal (die Menge nur, solange **⚙️ → Extras → 🔢 Menge merken** an ist; aus = alles kommt mit 1 drauf). Aus „Milch?“ wird durch Löschen des „?“ einfach die bekannte „Milch“ – ohne Fehlermeldung. Schon nach **1–2 Buchstaben** kommen auch Vorschläge aus einer eingebauten Liste mit ~1400 gängigen Produkten (mit Kategorie, nur deutsch). |
+| 🍽️ **Rezepte** | Zutaten per Tipp auf die Liste, für x Personen umgerechnet. Mit Koch-Modus, Fotos, Teilen und Import (auch Links und US-Maße). Auf der Liste hat jedes Rezept seine eigene Farbe (schmaler Streifen rechts, der Rezeptname unter dem Artikel hat einen Rahmen in derselben Farbe); im Editor gibt es 🏷️ Spitznamen für Zutaten und 💾 Zwischenspeichern. **📅 Essensplan** (pro Person unter 👁️ Ansicht abschaltbar)**:** jedes Rezept lässt sich auf „💭 Wunsch“ oder „📅 Diese Woche“ stellen; oben stehen die geplanten, dazu „Alle Zutaten auf die Liste“ (zeigt jedes eingeplante Rezept nacheinander mit Personenzahl und Zutaten zum Abwählen). |
 | 🔍 **Barcodes** | Scannen in der HA-App oder mit der Handykamera in der Offline-App: zu Hause eintragen, im Laden abhaken. |
 | 🔁 **„War aus!“** | ⇄ am Artikel: nächstes Mal wieder hier oder gleich in ein anderes Geschäft. Die Liste merkt sich, was oft fehlt. |
 | 🛒 **Laden-Modus** | Große Zeilen, nur abhaken – mit einer Hand am Wagen. Unten steht **„Gerade abgehakt“**: aus Versehen abgehakt? Auf ↩️ tippen, und es ist samt Notiz und Menge zurück. |
@@ -61,7 +61,7 @@ Ein Klick öffnet es direkt in deinem Home Assistant: [![In HACS öffnen](https:
 | 📸 **Text aus Foto** | Einkaufszettel oder Kassenbon fotografieren, die Karte liest den Text direkt auf dem Gerät (Handschrift klappt nur mit Glück – Text vorher korrigierbar). Überschriften wie „Aldi:“ im Zettel ordnen Artikel dem Geschäft zu, beim Bon kannst du bei mehreren Beträgen den richtigen antippen. **📷 Foto – ein Knopf für alles** (im Rezept-Editor oben rechts bei „Eingaben“ und bei „Rezept vorschlagen“): Die Karte schaut selbst, ob Text auf dem Bild steht. Ohne Text (z. B. ein Kuchenfoto) wird es gleich das Rezept-Foto. Steht Text drauf, fragst du nach: **„📖 Rezept lesen“** oder **„🍽️ Foto vom Gericht“**. Rezept lesen geht so: eine oder mehrere Kochbuch-Seiten abfotografieren – Name, Zutaten und Schritte werden vorgeschlagen, die Fotos kommen ans Rezept. Dazu: 🩺 Gesundheits-Ampel (auch als Sensor `sensor.einkaufsliste_gesundheit`), 🐞 Fehler-Protokoll, 🧲 Produkte zusammenführen. **Zweispaltige Rezeptkarten** (z. B. aus TikTok) liest die Karte spaltenweise: erst Titel, dann links und rechts getrennt; „Aufbewahrung“, „Tipp“ & Co. kommen nicht in die Zutaten, ein **Thermomix-Block** nur auf Nachfrage (ab 2.76.28). **🤖 KI liest das Foto:** Ist „KI-Kochen“ an (und der Datenschutz aus), fragt die Karte, ob die KI das Foto lesen soll – genauer, auch bei Handschrift. Dafür braucht dein KI-Anbieter in Home Assistant eine „KI-Aufgabe“ (`ai_task`), die Bilder versteht; das Foto geht dann an diesen Anbieter. Die KI füllt auch Portionen und Dauer, wenn sie leer sind. **Datenschutz:** Dabei geht das ganze Foto an deinen KI-Anbieter (nur auf deinen Wunsch; es liegt kurz im Medien-Ordner von Home Assistant und wird danach gelöscht); bei „Datenschutz an“ geht nichts raus. Klappt es nicht, liest die Karte selbst. |
 | 🌍 **Deutsch & Englisch** | Die Karte spricht die Sprache von Home Assistant. |
 
-Leere Eingabefelder zeigen ein Beispiel (bei der Menge passend zum Produkt, z. B. „2 L“), und die Anleitungen gibt es in Hell und Dunkel (wie die Karte). Dazu viele Kleinigkeiten: Fotos pro Produkt, Spitznamen („Tempos“ = Taschentücher), gelernte Tippfehler, Eigenmarken beim Scannen, Doppelt-Finder, Verlauf, Sicherung, Maskottchen 🛒😊 und mehr.
+Leere Eingabefelder zeigen ein Beispiel (bei der Menge passend zum Produkt, z. B. „2 L“), und die Anleitungen gibt es in Hell und Dunkel (wie die Karte). Dazu viele Kleinigkeiten: Fotos pro Produkt, Spitznamen zum Finden („Tempos“ findet Taschentücher, umgeschrieben wird nichts), gelernte Tippfehler, Eigenmarken beim Scannen, Doppelt-Finder, Verlauf, Sicherung, Maskottchen 🛒😊 und mehr.
 
 **🗣️ Mit Alexa:** „Alexa, setz Milch auf die Einkaufsliste“ – und die Milch steht auf *dieser* Liste (siehe ⚙️ Einstellungen → „Alexa & andere Listen“).
 
@@ -128,7 +128,8 @@ Den Ordner `custom_components/einkaufsliste` nach `/config/custom_components/ein
 
 Der ▥-Knopf oben weiß, wo du bist:
 - 🏠 **Zu Hause:** Packung scannen → Name, Marke und Kategorie sind ausgefüllt → ✔. Mit **„📦 Mehrere scannen“** kommt jede Packung sofort auf die Liste. Unbekannte landen als „❓ Unbekannt“ drauf – einmal umbenennen, dann kennt die Liste den Barcode.
-- ▥ **Barcode nachträglich zuordnen** (lange drücken → Barcode): Heißt das Produkt in der Datenbank anders als bei dir, kannst du einzeln wählen, ob Name und/oder Notiz übernommen werden.
+- ▥ **Barcode nachträglich zuordnen** (lange drücken → Barcode oder ✏️ Bearbeiten → Barcode zuordnen): Heißt das Produkt in der Datenbank anders als bei dir, kannst du einzeln wählen, ob Name und/oder Notiz übernommen werden.
+- ⌨️ **Barcode von Hand eintippen** (ab 2.76.33, wie im Katalog): Im Scanner steht unten **„⌨️ Von Hand eingeben“** – die Nummer unter dem Strichcode eintippen, fertig. Geht Scannen nicht (z. B. am PC oder mit 🔒 Datenschutz), kommt gleich das Eintipp-Feld. Oben beim ▥ heißt der Knopf im Scanner **„⌨️ Eintippen · 📦 Mehrere“**: antippen und wählen. Im ✏️ Bearbeiten stehen die gespeicherten Barcodes direkt im Formular, mit 🗑️ zum Löschen.
 - 🛒 **Im Laden** (Geschäft mit 📍 Zone): Jede gescannte Packung wird auf der Liste abgehakt.
 
 **Wo geht das?**
@@ -427,7 +428,7 @@ Alles geht im visuellen Editor. Für YAML-Fans:
 | `show_recipes` | `true` | Kochmütze anzeigen |
 | `show_settings` | `true` | Zahnrad anzeigen (z. B. fürs Kinder-Tablet aus) |
 | `compact` | `false` | kleinere Zeilen ohne Zusatz-Infos |
-| `auto_store` | `true` | automatisch zum Geschäft springen, bei dem man gerade ist |
+| `auto_store` | `true` | automatisch zum Geschäft springen, bei dem man gerade ist (sind mehrere Geschäfte in Reichweite, z. B. Aldi und dm im selben Gebäude, fragt die Karte oben „📍 In welchem Geschäft bist du?“; die Wahl gilt, bis man den Ort verlässt, und wird pro Ort auf dem Gerät gemerkt: was man dort meistens wählt, ist beim nächsten Mal vorgewählt 🧠) |
 | `language` | `auto` | `auto` = wie Home Assistant, `de` oder `en` |
 
 </details>
@@ -446,7 +447,7 @@ Alles geht im visuellen Editor. Für YAML-Fans:
 | `binary_sensor.einkaufsliste_<geschäft>_offen` | **pro Geschäft**: an, solange es laut Öffnungszeiten offen hat (mit Filialen: sobald eine offen hat; Feiertage zählen mit – je nach Einstellung „🎌 Feiertage“ des Geschäfts). Ohne eingetragene Zeiten „unbekannt“. Attribute `offen_bis`, `oeffnet` (z. B. „Montag 08:00“), `feiertag`, bei Filialen `filialen`. Wird jede Minute neu berechnet – z. B. „Erinnere mich, wenn Aldi in 30 Minuten zumacht“ |
 | `sensor.einkaufsliste_zuletzt_eingetragen` | letzter Artikel mit `von`, `wann`, `geschaeft` |
 | `sensor.einkaufsliste_zuletzt_gekauft` | zuletzt abgehakter Artikel mit `von`, `wann`, `geschaeft`, `menge` (Aufräumen zählt nicht als Einkauf) |
-| `sensor.einkaufsliste_rezepte` | 👨‍🍳 **alle Rezepte** aus der Kochmütze: Zustand = Anzahl, Attribut `rezepte` (alle Namen A–Z) und `diese_woche` (nur die mit 📅). Wartende Rezept-Vorschläge zählen nicht. Ideal, um z. B. ein `input_select` (Abendessen-Auswahl) per Automation mit `input_select.set_options` zu füllen |
+| `sensor.einkaufsliste_rezepte` | 👨‍🍳 **alle Rezepte** aus der Kochmütze: Zustand = Anzahl, Attribut `rezepte` (alle Namen A–Z) und `diese_woche` (nur die mit 📅), dazu `gruppen` = Rezept-Gruppe pro Name, z. B. `{"Fanta Kuchen": "kuchen"}` (nur Rezepte mit Gruppe; Gruppen-ids wie `fisch`, `fleisch`, `kuchen` oder eigene). Wartende Rezept-Vorschläge zählen nicht. Ideal, um z. B. ein `input_select` (Abendessen-Auswahl) per Automation mit `input_select.set_options` zu füllen |
 
 | Aktion | Was passiert |
 |---|---|
@@ -456,6 +457,8 @@ Alles geht im visuellen Editor. Für YAML-Fans:
 | `einkaufsliste.add_store` | 🏪 Geschäft anlegen (`name`, optional `icon`, `color`) – gibt es den Namen schon, passiert nichts (Antwort `created: false`) |
 | `einkaufsliste.add_category` | 🗂️ Kategorie anlegen (`name`, optional `icon`, `color`) – gibt es den Namen schon, passiert nichts |
 | `einkaufsliste.add_recipe` | alle Zutaten eines Rezepts auf die Liste (`name`) |
+| `einkaufsliste.create_recipe` | 🍳 **neues Rezept** in der Kochmütze anlegen (ab 2.76.33): `name`, `ingredients` (eine Zutat pro Zeile, z. B. „200 g Mehl“, oder mit Komma), `steps`, `servings`, `group` (Gruppen-Name, z. B. „Fisch“), `image` (Bild-Link) – oder einfach `url` = Rezept-Link, dann wird alles von der Seite gelesen (eigene Felder gewinnen). Antwort: `recipe_id`, `name`, `ingredients` (Anzahl), `photo`. Gibt es den Namen schon, kommt ein Fehler |
+| `einkaufsliste.get_recipes` | 📖 **Rezepte auslesen** (ab 2.76.33), ändert nichts: optional `name` (Rezept-Name oder ein Teil davon, z. B. „Lachs“; passt ein Name genau, kommt nur dieses Rezept) und `week: true` (nur „📅 Diese Woche“). Antwort: `count` und `recipes` – pro Rezept `name`, `servings`, `minutes`, `group`, `ingredients` (je `name`, `quantity`, `note`, `text`), `ingredients_text` (eine Zutat pro Zeile), `steps` (Text) und `step_list` (einzelne Schritte), `source` (Original-Link) und `image` (Link aufs Rezept-Foto, gilt **eine Stunde**, ohne Foto leer; `image_url` = derselbe Link mit Server-Adresse, wenn HA seine Adresse kennt) |
 | `einkaufsliste.check_item` | Artikel abhaken (`name`, optional `store`) |
 | `einkaufsliste.remove_item` | Artikel löschen (`name`, optional `store`; mit `all: true` alle Artikel mit dem Namen statt nur den ersten) |
 | `einkaufsliste.cleanup` | jetzt aufräumen, mit `force: true` alles abhaken |
@@ -491,6 +494,43 @@ actions:
   - action: notify.mobile_app_annas_handy
     data:
       message: "{{ liste['items'] | map(attribute='name') | join(', ') }}"
+```
+
+```yaml
+# Beispiel: neues Rezept per Automation oder Sprachassistent anlegen
+actions:
+  - action: einkaufsliste.create_recipe
+    data:
+      name: Ofen-Lachs
+      ingredients: |
+        400 g Lachs
+        500 g Kartoffeln
+        1 Zitrone
+      steps: |
+        Ofen auf 200 °C vorheizen.
+        Alles aufs Blech und 20 Minuten backen.
+      servings: 2
+      group: Fisch
+    response_variable: rezept   # rezept.recipe_id = die neue Rezept-ID
+```
+
+```yaml
+# Beispiel: Sprachassistent liest ein Rezept vor (get_recipes liest nur, ändert nichts)
+actions:
+  - action: einkaufsliste.get_recipes
+    data:
+      name: Lachs        # leer lassen = alle Rezepte · week: true = nur „Diese Woche“
+    response_variable: rezepte
+  - action: tts.speak
+    target:
+      entity_id: tts.home_assistant_cloud
+    data:
+      media_player_entity_id: media_player.kueche
+      message: >-
+        {% set r = rezepte.recipes[0] %}
+        {{ r.name }} für {{ r.servings }}. Du brauchst: {{ r.ingredients | map(attribute='text') | join(', ') }}.
+        {{ r.step_list | join(' ') }}
+# Bild im Tablet-Pop-up: {{ rezepte.recipes[0].image }} (Link gilt eine Stunde)
 ```
 
 <details><summary><b>📬 Eigene Angebote melden (z. B. für die Schweiz)</b></summary>

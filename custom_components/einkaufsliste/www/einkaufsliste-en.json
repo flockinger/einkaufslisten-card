@@ -1,4 +1,10 @@
 {
+"Menge merken": "Remember quantity",
+"aus – immer 1": "off – always 1",
+"Menge vom letzten Mal übernehmen": "Take over the quantity from last time",
+"An (Standard): Tippst du auf einen Vorschlag oder kommt ein erledigter Artikel wieder auf die Liste, ist die Menge vom letzten Mal gleich dabei – z. B. wieder 6x Joghurt.": "On (default): when you tap a suggestion or a ticked item goes back on the list, the quantity from last time comes along – e.g. 6x yoghurt again.",
+"Aus: Alles kommt mit <b>1</b> auf die Liste, außer du tippst selbst eine Menge ein. Praktisch, wenn sonst aus Versehen 2 oder mehr draufstehen.": "Off: everything goes on the list with <b>1</b>, unless you type a quantity yourself. Handy if otherwise 2 or more end up on it by accident.",
+"Der Schalter gilt für <b>alle</b> Geräte. Rezepte bringen ihre Mengen weiter mit.": "The switch applies to <b>all</b> devices. Recipes still bring their quantities.",
 "Angebotspreis neben 🏷️": "Offer price next to 🏷️",
 "z. B. „ab 0,99 €“ direkt neben dem Schild – sonst nur beim Drüberfahren mit der Maus": "e.g. “from €0.99” right next to the tag – otherwise only when hovering with the mouse",
 "weitere": "more",
@@ -690,7 +696,7 @@
 "Welche Geschäfte zeigen?": "Which stores to show?",
 "Weniger": "Less",
 "Weniger Buchstaben probieren?": "Try fewer letters?",
-"Wer so etwas eintippt, landet bei diesem Produkt": "Whoever types one of these lands on this product",
+"Wer so etwas eintippt, bekommt dieses Produkt vorgeschlagen": "Whoever types one of these gets this product suggested",
 "WhatsApp": "WhatsApp",
 "Wichtig: Das klappt nur über eine": "Important: this only works via an",
 "Wie zuletzt": "Like last time",
@@ -2047,7 +2053,7 @@
 "Spitzname": "Nickname",
 "⭐ Als Favorit merken": "⭐ Remember as favourite",
 "⭐ Wird als Favorit gemerkt – antippen zum Entfernen": "⭐ Will be saved as favourite – tap to remove",
-"🏷️ Spitznamen – wer so etwas eintippt, landet bei diesem Produkt": "🏷️ Nicknames – whoever types this lands on this product",
+"🏷️ Spitznamen – wer so etwas eintippt, bekommt dieses Produkt vorgeschlagen": "🏷️ Nicknames – whoever types this gets this product suggested",
 "👤 Für wen:": "👤 For whom:",
 "📖 Anleitung": "📖 Guide",
 "Die letzten Neuerungen bis Version": "The latest new features up to version",
@@ -2472,7 +2478,7 @@
 "➕ Noch eine Seite": "➕ Another page",
 "🏷️ Spitznamen": "🏷️ Nicknames",
 "🏷️ Spitznamen, z. B. Paradeiser, Tomaten (mit Komma)": "🏷️ Nicknames, e.g. tomatoes, toms (with commas)",
-"Wer so etwas eintippt, landet bei dieser Zutat – gilt überall (Liste, Suche, alle Rezepte)": "Whoever types one of these lands on this ingredient – applies everywhere (list, search, all recipes)",
+"Wer so etwas eintippt, bekommt diese Zutat vorgeschlagen – gilt überall (Liste, Suche, alle Rezepte); umgeschrieben wird nichts": "Whoever types one of these gets this ingredient suggested – applies everywhere (list, search, all recipes); nothing is rewritten",
 "Zwischenspeichern": "Save & continue",
 "Speichern & fertig": "Save & done",
 "Speichern und im Editor weitermachen": "Save and keep editing",
@@ -2695,5 +2701,9 @@
 "Alle offen": "All open",
 "Alle zu": "All closed",
 "Wie die Kategorien in der Liste stehen, wenn du sie öffnest – in der Karte, in der Einkauf-App und im Laden-Modus. Antippen des Kategorie-Kopfs klappt weiter einzeln auf und zu. „Wie zuletzt“ merkt sich jedes Gerät selbst.": "How the categories in the list look when you open it – in the card, the shopping app and store mode. Tapping a category header still expands and collapses it on its own. “As last time” is remembered by each device itself.",
-"📷 Die Kamera geht hier nicht (nur über https bzw. mit Kamera-Erlaubnis)": "📷 The camera does not work here (only over https and with camera permission)"
+"📷 Die Kamera geht hier nicht (nur über https bzw. mit Kamera-Erlaubnis)": "📷 The camera does not work here (only over https and with camera permission)",
+"Barcode dazu": "Add barcode",
+"⌨️ Eintippen · 📦 Mehrere": "⌨️ Type · 📦 Several",
+"▥ Was möchtest du?": "▥ What would you like to do?",
+"🛒 Barcode eintippen": "🛒 Type barcode"
 }

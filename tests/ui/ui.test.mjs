@@ -703,6 +703,49 @@ check("Ohne Zone: im Umkreis 50 m wird das Geschäft erkannt (auch „Jemand ist
 check("Ohne Zone: bei 30 m Umkreis zu weit weg", r.near30 === null, JSON.stringify(r));
 check("Geschäfte-Einstellungen: fünf Ordner, Feld-Überschriften, Ort gefunden, Umkreis-Auswahl", JSON.stringify(r.groups) === '["look","place","hours","list","scan"]' && /Ort gefunden/.test(r.line) && r.rad === "50" && r.labels.includes("Adresse") && r.labels.includes("Telefon"), JSON.stringify(r));
 
+// 35b) 🏬🏬 Zwei Geschäfte am selben Ort: Frage „In welchem Geschäft bist du?“, Wahl bleibt, kein Hin- und Herspringen
+r = await p.evaluate(async () => { const c=document.querySelector('#c1'); const d=c._data; const [a,b]=[d.stores[0],d.stores[1]]; const keepA={...a}, keepB={...b}; const keepGeo=d.geo, keepRad=d.settings.geo_radius, keepCfg=c._config, keepTab=c._tab;
+  const states=c._hass.states; const uid=c._hass.user?.id || "u1"; c._hass.user = c._hass.user || { id: uid };
+  const at=(lat)=>{ states["person.test"]={entity_id:"person.test", state:"not_home", last_changed:new Date().toISOString(), attributes:{user_id:uid, latitude:lat, longitude:7.30000}}; };
+  a.zones=[]; a.zone=null; b.zones=[]; b.zone=null; d.settings.geo_radius=50;
+  d.geo={ [a.id]:{ points:[{b:null, lat:52.10000, lon:7.3}], missing:[], waiting:[] }, [b.id]:{ points:[{b:null, lat:52.10010, lon:7.3}], missing:[], waiting:[] } };
+  c._config={...keepCfg, auto_store:true}; c._lastNear=null; c._nearPick=null; c._nearLostAt=0;
+  const sr=c.shadowRoot; const bar=()=>sr.getElementById("nearAsk");
+  at(52.10002); c._autoStore(); await new Promise(r=>setTimeout(r,30)); // näher an a
+  const first={ near:c._lastNear===a.id, tab:c._tab===a.id, shown:!bar().hidden, btns:[...bar().querySelectorAll('[data-act="near-pick"]')].map(x=>x.dataset.id), q:bar().textContent };
+  at(52.10009); c._autoStore(); const stay=c._lastNear===a.id; // GPS wackelt Richtung b: bleibt bei a
+  bar().querySelector(`[data-id="${b.id}"]`).click(); await new Promise(r=>setTimeout(r,30));
+  const picked={ near:c._lastNear===b.id, tab:c._tab===b.id, hidden:bar().hidden };
+  at(52.10001); c._autoStore(); const keepPick=c._lastNear===b.id && bar().hidden; // wieder näher an a: Wahl bleibt
+  d.geo={ [a.id]:{ points:[{b:null, lat:52.10000, lon:7.3}], missing:[], waiting:[] } }; c._nearPick=null; c._lastNear=null; at(52.10002); c._autoStore();
+  const single={ near:c._lastNear===a.id, hidden:bar().hidden };
+  delete states["person.test"]; d.geo=keepGeo; Object.assign(a,keepA); Object.assign(b,keepB); d.settings.geo_radius=keepRad; c._config=keepCfg; c._lastNear=null; c._nearPick=null; c._nearChoices=[]; c._tab=keepTab; c._renderNearAsk(); c._renderAll();
+  return { first, stay, picked, keepPick, single }; });
+check("Zwei Geschäfte: nächstes gewählt + Frage mit beiden Knöpfen", r.first.near && r.first.tab && r.first.shown && r.first.btns.length === 2 && /In welchem Geschäft/.test(r.first.q), JSON.stringify(r));
+check("Zwei Geschäfte: wackliges GPS springt nicht um", r.stay, JSON.stringify(r));
+check("Zwei Geschäfte: Antippen wählt den Laden, Frage weg, Wahl bleibt", r.picked.near && r.picked.tab && r.picked.hidden && r.keepPick, JSON.stringify(r));
+check("Nur ein Geschäft: keine Frage", r.single.near && r.single.hidden, JSON.stringify(r));
+
+// 35c) 🧠 Wahl pro Ort merken: was dort meistens gewählt wird, ist beim nächsten Mal vorgewählt (Frage bleibt)
+r = await p.evaluate(async () => { const c=document.querySelector('#c1'); const d=c._data; const [a,b]=[d.stores[0],d.stores[1]]; const keepA={...a}, keepB={...b}; const keepGeo=d.geo, keepRad=d.settings.geo_radius, keepCfg=c._config, keepTab=c._tab;
+  const states=c._hass.states; const uid=c._hass.user?.id || "u1"; c._hass.user = c._hass.user || { id: uid };
+  const at=(lat)=>{ states["person.test"]={entity_id:"person.test", state:"not_home", last_changed:new Date().toISOString(), attributes:{user_id:uid, latitude:lat, longitude:7.30000}}; };
+  try { localStorage.removeItem("einkaufsliste_nearpick"); } catch (_) {}
+  a.zones=[]; a.zone=null; b.zones=[]; b.zone=null; d.settings.geo_radius=50;
+  d.geo={ [a.id]:{ points:[{b:null, lat:52.10000, lon:7.3}], missing:[], waiting:[] }, [b.id]:{ points:[{b:null, lat:52.10010, lon:7.3}], missing:[], waiting:[] } };
+  c._config={...keepCfg, auto_store:true}; const sr=c.shadowRoot; const bar=()=>sr.getElementById("nearAsk");
+  const visit=async()=>{ c._lastNear=null; c._nearPick=null; c._nearLostAt=0; at(52.10002); c._autoStore(); await new Promise(r=>setTimeout(r,20)); };
+  await visit(); const before=c._lastNear===a.id; bar().querySelector(`[data-id="${b.id}"]`).click(); // 1× b gewählt
+  await visit(); const fav={ near:c._lastNear===b.id, tab:c._tab===b.id, shown:!bar().hidden, brain:!!bar().querySelector(`[data-id="${b.id}"] .nqf`), on:bar().querySelector(`[data-id="${b.id}"]`)?.classList.contains("on") };
+  bar().querySelector(`[data-id="${a.id}"]`).click(); bar().querySelector(`[data-id="${a.id}"]`); // jetzt 1:1, zuletzt a → a vorne
+  await visit(); const tie=c._lastNear===a.id;
+  delete states["person.test"]; d.geo=keepGeo; Object.assign(a,keepA); Object.assign(b,keepB); d.settings.geo_radius=keepRad; c._config=keepCfg; c._lastNear=null; c._nearPick=null; c._nearChoices=[]; c._tab=keepTab; c._renderNearAsk(); c._renderAll();
+  try { localStorage.removeItem("einkaufsliste_nearpick"); } catch (_) {}
+  return { before, fav, tie }; });
+check("Wahl merken: ohne Gedächtnis das nächste Geschäft", r.before, JSON.stringify(r));
+check("Wahl merken: beim nächsten Mal vorgewählt, Knopf leuchtet mit 🧠, Frage bleibt", r.fav.near && r.fav.tab && r.fav.shown && r.fav.brain && r.fav.on, JSON.stringify(r));
+check("Wahl merken: Gleichstand = zuletzt gewählt", r.tie, JSON.stringify(r));
+
 // 36) 🌐 OpenStreetMap-Suche (Issue #30): „Suche läuft“ bleibt als Seite stehen, Treffer auf derselben Seite, Antippen übernimmt
 r = await p.evaluate(async () => { const c=document.querySelector('#c1'); const d=c._data; const st=d.stores[1]; const keep={...st}; const ws=c._ws; const calls=[]; let release;
   c._ws=async(m)=>{ calls.push(m); if (m.type==="einkaufsliste/hours/search") { await new Promise(r=>{release=r;}); return { results:[{name:"Coop",place:"Lugano",address:"Via Nassa 22, 6900 Lugano",distance_km:0,raw:"Mo-Sa 08:00-18:30; Su,PH off",hours:[[["08:00","18:30"]],[["08:00","18:30"]],[["08:00","18:30"]],[["08:00","18:30"]],[["08:00","18:30"]],[["08:00","18:30"]],null]}] }; } return {}; };
@@ -1234,7 +1277,6 @@ r = await p.evaluate(`(async () => { const c=${card}; const d=document.createEle
   return res; })()`);
 check("📥 Credits: „rund 1.234 Downloads (Stand letztes Release)“", r.vorher === true && /rund 1\.234 Downloads \(Stand letztes Release\)$/.test(r.txt) && r.hidden === false && r.again === "📥 about 1,234 downloads (as of last release)", JSON.stringify(r));
 await p.evaluate(`${card}.shadowRoot.querySelector("#crt").scrollIntoView()`);
-if (process.env.EL_SHOT) await p.locator("#c1").screenshot({ path: process.env.EL_SHOT });
 await p.evaluate(`${card}.shadowRoot.querySelector("#crt").remove()`);
 
 // ⠿ 2.76.31-beta.1 (#50): Sortieren per Ziehen statt ⌃⌄-Pfeilen (beta.2: live umhängen wie Fixkosten) – Kategorien-Liste, Tastatur, Kategorien-Folge, Filialen
@@ -1256,7 +1298,6 @@ const dsBox = (sel) => p.evaluate(`(() => { const el=${card}.shadowRoot.querySel
   await p.mouse.move(a.x, a.y + 10, { steps: 3 });
   await p.mouse.move(a.x, t.y + t.h * 0.3, { steps: 8 });
   const mid = await p.evaluate(`(() => { const c=${card}; const h=c.shadowRoot; const el=h.querySelector(".dsdrag"); const order=[...h.querySelectorAll(".storelist [data-dsid]")].map(x=>x.dataset.dsid); c._renderSettings(); return { drag:!!el, still:el?.isConnected, live:order.indexOf(el?.dataset.dsid)===order.indexOf("dc2")+1, tf:el?.style.transform||"", mark:h.querySelectorAll(".dsbefore,.dsafter").length }; })()`);
-  if (process.env.EL_SHOT_DS) await p.locator("#c1").screenshot({ path: process.env.EL_SHOT_DS });
   await p.mouse.up(); await wait(80);
   const sent = await p.evaluate(`window.__dsSent.splice(0)`);
   const ids = sent.find((m) => m.type === "einkaufsliste/group/reorder")?.ids || [];
@@ -1340,6 +1381,41 @@ check("💶 Abhaken zeigt das Preisfeld, OK schickt price/add mit Geschäft", r.
 check("💶 ✕ überspringt", r.again && r.skipped, JSON.stringify(r));
 check("💶 Verlauf-Seite: zwei Preise, ▲ 0,10 zum letzten Mal", r.rows === 2 && /0,10/.test(r.up || "") && /Preis-Verlauf: Milch/.test(r.title || ""), JSON.stringify(r));
 
+// 🔢 2.76.33-beta.2 (#56): „Menge merken“ – an: Vorschlag bringt die Menge mit, aus: Feld bleibt leer (= 1); Schalter in ⚙️ → Extras
+await back();
+r = await p.evaluate(`(() => { const c=${card}; const st=c._data.settings; const was=st.qty_memory;
+  const sug={ name:"Joghurt", item:{ name:"Joghurt", quantity:"3x", checked:true } };
+  st.qty_memory=undefined; c._applySuggest(sug); const on=c.$("inQty").value;
+  st.qty_memory=false; c._applySuggest(sug); const off=c.$("inQty").value;
+  const chipOff=c._suggestChips([sug], "jo", "suggest").includes("sqty");
+  c._view="settings"; c._setOpen="🎛️ Extras"; c._renderAll(); const h=c.shadowRoot;
+  const sw=!!h.querySelector('[data-act="qtymem-toggle"]');
+  st.qty_memory=was; c._clearForm(); return { on, off, chipOff, sw }; })()`);
+check("🔢 Menge merken an: Vorschlag bringt 3x mit", r.on === "3x", JSON.stringify(r));
+check("🔢 Menge merken aus: Mengenfeld bleibt leer, kein Mengen-Chip", r.off === "" && !r.chipOff, JSON.stringify(r));
+check("🔢 Schalter „Menge merken“ in ⚙️ → Extras", r.sw, JSON.stringify(r));
+await back();
+// ⌨️ Barcode von Hand – Bearbeiten zeigt die Codes, Eintippen wie im Katalog, oben ▥ mit Auswahl
+r = await p.evaluate(`(async () => { const c=${card}; const d=c._data; const it=d.items.find(i=>!i.checked); const pk=c._pk(it.name, it.note).toLowerCase();
+  const keepBc=d.barcodes_by_name; d.barcodes_by_name={...(keepBc||{}), [pk]:["4000000000017"]};
+  const sent=[]; const ws=c._ws; c._ws=async(m)=>{ sent.push(m); return {}; }; const sr=c.shadowRoot;
+  const findInp=()=>[...document.querySelectorAll("input"), ...sr.querySelectorAll("input")].find(x=>x.placeholder==="z. B. 4012345678901");
+  c._editing=it.id; c._renderAll(); c._renderList(); await new Promise(r=>setTimeout(r,30));
+  const chips=[...sr.querySelectorAll("#edBc .bcchip")].map(x=>x.textContent.trim()); const btn=sr.querySelector('.editrow [data-act="barcode-assign"]'); const label=btn?.textContent.trim();
+  btn.click(); await new Promise(r=>setTimeout(r,120)); const inp=findInp(); const typed=!!inp;
+  if (inp) { inp.value="4006381333931"; inp.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true})); }
+  await new Promise(r=>setTimeout(r,200)); const assign=sent.find(m=>m.type==="einkaufsliste/barcode/assign");
+  const chips2=[...sr.querySelectorAll("#edBc .bcchip")].length;
+  const keepCan=c._canScan, keepApp=c._appScan; let got=null; c._canScan=()=>true; c._appScan=(o)=>{ got=o; };
+  c._scanOrType(()=>{}, "▥ Test"); const alt1=got?.altLabel; got=null; c._scanButton(); const alt2=got?.altLabel;
+  got.onAlt(); await new Promise(r=>setTimeout(r,80)); const choice=[...document.querySelectorAll("button"), ...sr.querySelectorAll("button")].map(x=>x.textContent).filter(x=>/Von Hand eingeben|Mehrere scannen/.test(x));
+  document.querySelectorAll("[data-elov]").forEach(e=>e.remove()); sr.querySelectorAll("[data-elov]").forEach(e=>e.remove());
+  c._canScan=keepCan; c._appScan=keepApp; c._ws=ws; d.barcodes_by_name=keepBc; c._editing=null; c._renderAll();
+  return { chips, label, typed, code:assign?.code, chips2, alt1, alt2, choice }; })()`);
+check("⌨️ Bearbeiten zeigt gespeicherten Barcode mit 🗑️ und „Barcode dazu“ (auch am PC)", r.chips.length === 1 && /4000000000017/.test(r.chips[0]) && /Barcode dazu/.test(r.label), JSON.stringify(r));
+check("⌨️ Am PC öffnet „Barcode dazu“ gleich das Eintipp-Feld, Enter speichert", r.typed && r.code === "4006381333931" && r.chips2 === 2, JSON.stringify(r));
+check("⌨️ Scanner hat „Von Hand eingeben“, oben ▥ „Eintippen · Mehrere“ mit Auswahl", r.alt1 === "⌨️ Von Hand eingeben" && /Eintippen/.test(r.alt2 || "") && r.choice.length >= 2, JSON.stringify(r));
+await back();
 check("keine JavaScript-Fehler", errs.length === 0, errs.join(" | "));
 // 📷 Barcode-Knöpfe ohne HA-App-Scanner: auf dem Handy (Kamera im Browser) da, am PC nicht (#51)
 {
@@ -1352,6 +1428,28 @@ check("keine JavaScript-Fehler", errs.length === 0, errs.join(" | "));
   const ph = await m.evaluate(`(() => { const c=document.querySelector('#c1'); c._renderAll(); return { can:c._canScan(), hidden:c.shadowRoot.querySelector("#btnScan").hidden, nb:c.shadowRoot.querySelector("#btnNewBarcode")?.hidden }; })()`);
   check("📷 Handy-Browser ohne App-Scanner: Scan-Knopf da (Kamera)", ph.can === true && ph.hidden === false && ph.nb === false, JSON.stringify(ph));
   check("📷 Handy: keine JavaScript-Fehler", merr.length === 0, merr.join(" | "));
+  await ctx.close();
+}
+// 🖼️ 2.76.33-beta.6: Rezeptname unter dem Artikel hat einen Rahmen in der Farbe des Rezept-Streifens rechts
+{
+  const ctx = await b.newContext({ viewport: { width: 452, height: 520 }, deviceScaleFactor: 2 });
+  const m = await ctx.newPage();
+  const merr = []; m.on("pageerror", (e) => merr.push(String(e)));
+  await m.goto(`http://localhost:${port}/`); await m.waitForFunction(() => window.__ready); await m.waitForTimeout(300);
+  const rr = await m.evaluate(`(async () => { const c=document.querySelector('#c1'); const d=c._data; const t=new Date().toISOString();
+    d.recipe_groups=[{id:"g1",name:"Pasta",color:"#e65100",icon:"mdi:pasta"}];
+    d.recipes=[{id:"rA",name:"Lasagne",group:"g1",items:[]},{id:"rB",name:"Gemüsesuppe",items:[]}];
+    const base=d.items[0]; const mk=(id,name,rid,q)=>({...base,id,name,recipe_id:rid,quantity:q,added_at:t});
+    d.items=[...d.items, mk("x1","Hackfleisch","rA","500 g"), mk("x2","Lasagneplatten","rA","1 Pck"), mk("x3","Karotten","rB","3"), mk("x4","Lauch","rB","1")];
+    c._renderAll(); await new Promise(r=>setTimeout(r,200));
+    const h=c.shadowRoot; const out=[];
+    for (const id of ["x1","x3"]) { const it=h.querySelector('.item[data-id="'+id+'"]'); const ch=it?.querySelector(".meta .rchip");
+      out.push({ rc:it?.style.getPropertyValue("--rc").trim(), chip:!!ch, txt:ch?.textContent, shadow:ch?getComputedStyle(ch).boxShadow:"" }); }
+    return out; })()`);
+  const okFrame = rr.every((x) => x.chip && x.rc && /inset/.test(x.shadow) && !/none/.test(x.shadow));
+  check("🖼️ Rezeptname hat Rahmen in der Rezept-Farbe (mit und ohne Gruppenfarbe)", okFrame && rr[0].rc !== rr[1].rc, JSON.stringify(rr));
+  if (process.env.EL_SHOT) await m.screenshot({ path: process.env.EL_SHOT, fullPage: true });
+  check("🖼️ keine JavaScript-Fehler", merr.length === 0, merr.join(" | "));
   await ctx.close();
 }
 await b.close(); srv.close();
